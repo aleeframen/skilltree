@@ -1,0 +1,33 @@
+{
+  "method": "estimate only: UTF-8 bytes / 4, rounded up",
+  "mode": "adaptive",
+  "skills": 3727,
+  "tests": 218,
+  "positiveTasks": 163,
+  "adapterTokens": 157,
+  "meanCommandAndResults": 95,
+  "meanRoutingOverhead": 252,
+  "scope": "One routing call. Excludes shared prompt, specialist body, model response and protocol. No billed usage.",
+  "codex": {
+    "native": {
+      "bytes": 29359,
+      "entries": 450,
+      "tokens": 7340
+    },
+    "routerOnly": {
+      "bytes": 5146,
+      "entries": 16,
+      "tokens": 1287
+    },
+    "coexist": {
+      "bytes": 29385,
+      "entries": 450,
+      "tokens": 7347
+    },
+    "nativeTokens": 7340,
+    "routerOnlyWithLookup": 1539,
+    "coexistWithLookup": 7599,
+    "routerOnlySavingsPct": 79,
+    "coexistSavingsPct": -3.5
+  }
+}

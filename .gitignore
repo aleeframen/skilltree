@@ -1,0 +1,9 @@
+.skilltree/
+benchmark-results.json
+*.jsonl
+*.sqlite*
+node_modules/
+.env*
+.DS_Store
+.agents/skills/skilltree-router/
+.claude/skills/skilltree-router/

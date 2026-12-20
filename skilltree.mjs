@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+import { parseArgs } from 'node:util';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, realpathSync, lstatSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { homedir } from 'node:os';
+import { DatabaseSync } from 'node:sqlite';
+import { scan, list, fastScan, eligible } from './lib/catalog.mjs';
+import { compact, tokenStudy, compareUsage, compareLogs } from './bench/tokens.mjs';
+import { buildRouter } from './lib/rank.mjs';
+import { projectGroups } from './lib/project.mjs';
+import { adapters } from './lib/adapters.mjs';
+
+const help = `SkillTree • Node 24+
+node skilltree.mjs [--project DIR | --global] COMMAND [options]
+  init [DIR ...]            index trusted skill roots or discover user roots
+  add DIR ...               register single skill folders or bulk sources
+  scan | organize           refresh all configured roots
+  groups | review | duplicates
+  list [--group GROUP]      list skill metadata
+  search | explain QUERY    rank by task, with evidence
+  install codex|claude|both create local project adapters
+  restore codex|claude|both remove unchanged adapters
+  doctor | benchmark | tokens [native.json only.json both.json]
+  profile DIR               generate a new isolated Codex home
+  usage FILE.jsonl | compare codex|claude NATIVE_LOG ROUTED_LOG
+Options: --json --compact --cached --fresh --strict --limit 3
+Modes: --mode adaptive|keyword|semantic|hybrid|vector
+Use -- before free text to avoid parsing it as options.`;
+
+function save(file, config) {
+  const tmp = file + '.' + process.pid + '.tmp';
+  writeFileSync(tmp, JSON.stringify(config,null,2) + '\n', {flag:'wx'});
+  renameSync(tmp,file);
+}
+
+async function run() {
+  const {values: flags,positionals:[cmd,...args]} = parseArgs({
+    allowPositionals:true, options:{
+      project:{type:'string'},group:{type:'string'},mode:{type:'string'},limit:{type:'string'},
+      global:{type:'boolean'},fresh:{type:'boolean'},compact:{type:'boolean'},
+      json:{type:'boolean'},cached:{type:'boolean'},strict:{type:'boolean'},help:{type:'boolean',short:'h'}
+    }
+  });
+  if (!cmd || cmd === 'help' || flags.help) return console.log(help);
+  if (cmd==='usage') return compareUsage(readFileSync(args[0],'utf8'));
+  if (cmd==='compare') return compareLogs(args[0],...args.slice(1).map(p=>readFileSync(p,'utf8')));
+  if ((flags.global && flags.project) || (flags.cached && flags.fresh)) throw Error('Conflicting options.');
+  const project = realpathSync(flags.global ? homedir() : flags.project || '.');
+  const state = join(project,'.skilltree');
+  const configFile = join(state,'config.json');
+  const file = join(state,'index.sqlite');
+  if (cmd === 'restore') return adapters(project,args[0],true,flags.global);
+  for (const p of [state,configFile,file]) {
+    if (existsSync(p) && lstatSync(p).isSymbolicLink()) throw Error('Unexpected symlink: '+p);
+  }
+  let config;
+  if (cmd === 'init') {
+    if (existsSync(configFile)) throw Error('Already initialized. Use add or scan.');
+    const defaults = ['.agents','.claude'].flatMap(d => [homedir(),project].map(base=>join(base,d,'skills'))).filter(existsSync);
+    const roots = args.length ? args : defaults;
+    if (!roots.length) throw Error('Specify at least one skill folder.');
+    config = {roots:[...new Set(roots.map(p=>realpathSync(p)))], categories:{}, overrides:{}, aliases:{}};
+    mkdirSync(state,{recursive:true});
+    writeFileSync(join(state,'.gitignore'), '*\n',{flag:'a'});
+  } else {
+    if (!existsSync(configFile)) throw Error('Run init first in this project.');
+    config = JSON.parse(readFileSync(configFile,'utf8'));
+    if (!Array.isArray(config.roots) || !config.roots.length) throw Error('Set config.roots to a non-empty array.');
+    if (cmd === 'add') {
+      if (!args.length) throw Error('Provide one or more skill directories.');
+      config.roots = [...new Set([...config.roots,...args.map(p=>realpathSync(p))])];
+    }
+  }
+  if (cmd === 'install') return adapters(project,args[0],false,flags.global);
+  const roots = config.roots.map(p=>resolve(project,p));
+  const db = new DatabaseSync(file);
+  try {
+    db.exec('PRAGMA busy_timeout=5000');
+    const refresh = () => scan(db,roots,config);
+    if (['init','add','scan','organize'].includes(cmd)) {
+      const summary = refresh();
+      if (cmd === 'init' || cmd === 'add') save(configFile,config);
+      return summary;
+    }
+    if (!flags.cached) {
+      const report = !flags.fresh && ['search','explain'].includes(cmd)
+        ? fastScan(db,roots,config,config.cacheMs ?? 30000) : refresh();
+      if (report.warnings?.length) console.error(report.warnings.length+' scan warnings. Run scan for details.');
+    }
+    const all = list(db);
+    const rows = flags.group ? all.filter(r=>r.groups.includes(flags.group)) : all;
+    const context = projectGroups(flags.global ? process.cwd() : project);
+    switch(cmd) {
+      case 'profile': {
+        if (args.length!==1 || !all.length || flags.group) throw Error('Specify a new directory and a full index.');
+        const dir=resolve(args[0]);
+        mkdirSync(dir,{recursive:false});
+        const rules=all.map(r=>'[[skills.config]]\npath = '+JSON.stringify(r.path)+'\nenabled = false\n');
+        writeFileSync(join(dir,'.gitignore'),'*\n',{flag:'wx'});
+        writeFileSync(join(dir,'config.toml'),rules.join('\n'),{flag:'wx'});
+        return {codexHome:dir,disabledForNativeDiscovery:rules.length};
+      }
+      case 'doctor': return {node:process.version,roots,indexed:all.length,projectGroups:context,
+        integrity:db.prepare('PRAGMA quick_check').get(), adapters:['.agents','.claude'].filter(d=>existsSync(join(project,d,'skills','skilltree-router','SKILL.md')))};
+      case 'groups': return Object.fromEntries(Object.entries(Object.groupBy(rows.flatMap(r=>r.groups),g=>g))
+        .map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]));
+      case 'list': return rows;
+      case 'review': return rows.filter(r=>r.groups.includes('Uncategorized') || !r.description);
+      case 'duplicates': return Object.values(Object.groupBy(rows,r=>r.name.toLowerCase())).filter(v=>v.length>1).map(v=>({name:v[0].name,paths:v.map(r=>r.path)}));
+      case 'benchmark': return (await import('./bench/run.mjs')).benchmark(rows);
+      case 'tokens': return tokenStudy(rows,config,flags.global,args);
+      case 'search':
+      case 'explain': {
+        const mode=flags.mode || config.mode || 'adaptive', limit=Number(flags.limit ?? 3);
+        if (!args.join(' ').trim() || !['adaptive','vector','keyword','semantic','hybrid'].includes(mode) ||
+            !Number.isInteger(limit) || limit<1 || limit>100) throw Error(help);
+        if(mode==='vector' && (flags.strict || config.strict)) throw Error('Strict filtering requires a lexical mode.');
+        const route=mode==='vector' ? (await import('./lib/vectors.mjs')).buildVectorRouter(rows,config) : buildRouter(rows,config);
+        const matches=[];
+        for(const row of route(args.join(' '),{mode,limit:limit+6,projectGroups:context,strict:flags.strict})) {
+          if (eligible(row.path)) matches.push(row);
+          if (matches.length===limit) break;
+        }
+        if (flags.compact) { console.log(compact(matches)); return; }
+        if (flags.json || cmd==='explain') return matches;
+        console.log(matches.map(r=>r.name+'  ['+r.groups.join(', ')+']\n  '+r.path).join('\n') || 'No confident match.');
+        return;
+      }
+      default: throw Error(help);
+    }
+  } finally { db.close(); }
+}
+
+try {
+  const result = await run();
+  if (result !== undefined) console.log(JSON.stringify(result,null,2));
+} catch (error) {
+  console.error('SkillTree:',error.message);
+  process.exitCode=1;
+}
