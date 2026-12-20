@@ -28,17 +28,18 @@ function nativeFiles(root,paths){
     if(e.isFile()&&e.name==='SKILL.md')paths.add(realpathSync.native(p));
   }
 }
-export function measureSection(items){
+export function measureSection(items,count){
   const text=items.flatMap(x=>x.content??[]).map(x=>x.text??'').filter(x=>x.includes('<skills_instructions>')).join('\n');
   if(!text)throw Error('No rendered Codex skill section');
   const entries=(text.match(/\(file: /g)||[]).length;
   if(!entries)throw Error('Unknown Codex listing format');
-  return {bytes:Buffer.byteLength(text),entries,router:text.includes('skilltree-router')};
+  return {bytes:Buffer.byteLength(text),entries,router:text.includes('skilltree-router'),
+    ...(count?{tokens:count(text)}:{})};
 }
 
 // Mask all user entries, then rebuild each native collection as project
 // metadata. A cap on native discovery can apply before filtering by config.
-export async function render(rows,{bin,work,seed=117,parallel=3}){
+export async function render(rows,{bin,work,seed=117,parallel=3,count}){
   const root=join(homedir(),'.agents','skills');
   if(!rows.length)throw Error('Empty index');
   const ordered=selection(rows,seed);
@@ -47,6 +48,7 @@ export async function render(rows,{bin,work,seed=117,parallel=3}){
   const sizes=[...new Set([10,25,50,100,250,500,1000,2000,rows.length].filter(i=>i<=rows.length))];
   const plans=[['baseline',0],['routed',0],...sizes.map(n=>['native',n]),['both',rows.length]];
   const out={schema:2,seed,count:rows.length,platform:process.platform,results:[]};
+  if(count)out.encoding='o200k_base';
   const dest=resolve(work);
   mkdirSync(dest,{recursive:true});
   const scratch=join(dest,'profiles');
@@ -72,7 +74,7 @@ export async function render(rows,{bin,work,seed=117,parallel=3}){
       const opts={cwd:project,env:{...process.env,CODEX_HOME:home},windowsHide:true,timeout:360000,maxBuffer:8388608};
       if(id===0)out.client=(await exec(bin,['--version'],opts)).stdout.trim();
       const {stdout}=await exec(bin,['debug','prompt-input','Pick a skill for Roblox data storage.'],opts);
-      const x=measureSection(JSON.parse(stdout));
+      const x=measureSection(JSON.parse(stdout),count);
       if(adapter!==x.router && condition!=='both')throw Error('Router visibility mismatch for '+condition);
       out.results.push({condition,size,...x});
       writeFileSync(join(dest,'renders.json'),JSON.stringify(out,null,2));

@@ -1,0 +1,2723 @@
+{
+  "seed": 117,
+  "sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+  "encoding": "o200k_base",
+  "adapterTokens": 148,
+  "sizes": [
+    {
+      "size": 10,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 30
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 32
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 28
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 32
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 32
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 25,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 30
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 32
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 28
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 32
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 32
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 50,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 30
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 32
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 28
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 32
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 32
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 100,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 30
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 32
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 28
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 88
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 32
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 250,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 30
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 100
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 86
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 32
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 88
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 94
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 49,
+          "outputTokens": 34
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 500,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 90
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 59
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 102
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 86
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 65
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 88
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 94
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 49,
+          "outputTokens": 34
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 1000,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 90
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 82
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 98
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 88
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 86
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 88
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 98
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 49,
+          "outputTokens": 67
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 2000,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 63
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 90
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 88
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 94
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 88
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 80
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 90
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 94
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 49,
+          "outputTokens": 106
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        }
+      ]
+    },
+    {
+      "size": 3727,
+      "scaleCount": 18,
+      "records": [
+        {
+          "id": 0,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 92
+        },
+        {
+          "id": 1,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 94
+        },
+        {
+          "id": 2,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 88
+        },
+        {
+          "id": 3,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 86
+        },
+        {
+          "id": 4,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 80
+        },
+        {
+          "id": 5,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 80
+        },
+        {
+          "id": 6,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 90
+        },
+        {
+          "id": 7,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 84
+        },
+        {
+          "id": 8,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 9,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 10,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 11,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 49,
+          "outputTokens": 98
+        },
+        {
+          "id": 12,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 13,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 45,
+          "outputTokens": 1
+        },
+        {
+          "id": 14,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 15,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 16,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 17,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 18,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 96
+        },
+        {
+          "id": 19,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 90
+        },
+        {
+          "id": 20,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 96
+        },
+        {
+          "id": 21,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 100
+        },
+        {
+          "id": 22,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 94
+        },
+        {
+          "id": 23,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 66,
+          "outputTokens": 100
+        },
+        {
+          "id": 24,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 94
+        },
+        {
+          "id": 25,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 90
+        },
+        {
+          "id": 26,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 104
+        },
+        {
+          "id": 27,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 108
+        },
+        {
+          "id": 28,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 102
+        },
+        {
+          "id": 29,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 102
+        },
+        {
+          "id": 30,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 110
+        },
+        {
+          "id": 31,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 102
+        },
+        {
+          "id": 32,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 104
+        },
+        {
+          "id": 33,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 112
+        },
+        {
+          "id": 34,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 116
+        },
+        {
+          "id": 35,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 110
+        },
+        {
+          "id": 36,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 108
+        },
+        {
+          "id": 37,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 42
+        },
+        {
+          "id": 38,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 34
+        },
+        {
+          "id": 39,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 30
+        },
+        {
+          "id": 40,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 61
+        },
+        {
+          "id": 41,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 62,
+          "outputTokens": 67
+        },
+        {
+          "id": 42,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 94
+        },
+        {
+          "id": 43,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 102
+        },
+        {
+          "id": 44,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 100
+        },
+        {
+          "id": 45,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 58,
+          "outputTokens": 38
+        },
+        {
+          "id": 46,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 80
+        },
+        {
+          "id": 47,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 63
+        },
+        {
+          "id": 48,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 34
+        },
+        {
+          "id": 49,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 34
+        },
+        {
+          "id": 50,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 98
+        },
+        {
+          "id": 51,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 89
+        },
+        {
+          "id": 52,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 36
+        },
+        {
+          "id": 53,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 30
+        },
+        {
+          "id": 54,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 88
+        },
+        {
+          "id": 55,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 32
+        },
+        {
+          "id": 56,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 108
+        },
+        {
+          "id": 57,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 100
+        },
+        {
+          "id": 58,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 71
+        },
+        {
+          "id": 59,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 38
+        },
+        {
+          "id": 60,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 61
+        },
+        {
+          "id": 61,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 58,
+          "outputTokens": 36
+        },
+        {
+          "id": 62,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 102
+        },
+        {
+          "id": 63,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 73
+        },
+        {
+          "id": 64,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 92
+        },
+        {
+          "id": 65,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 106
+        },
+        {
+          "id": 66,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 88
+        },
+        {
+          "id": 67,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 80
+        },
+        {
+          "id": 68,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 104
+        },
+        {
+          "id": 69,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 100
+        },
+        {
+          "id": 70,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 102
+        },
+        {
+          "id": 71,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 104
+        },
+        {
+          "id": 72,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 65
+        },
+        {
+          "id": 73,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 92
+        },
+        {
+          "id": 74,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 63
+        },
+        {
+          "id": 75,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 90
+        },
+        {
+          "id": 76,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 53,
+          "outputTokens": 98
+        },
+        {
+          "id": 77,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 108
+        },
+        {
+          "id": 78,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 108
+        },
+        {
+          "id": 79,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 88
+        },
+        {
+          "id": 80,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 86
+        },
+        {
+          "id": 81,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 40
+        },
+        {
+          "id": 82,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 61
+        },
+        {
+          "id": 83,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 34
+        },
+        {
+          "id": 84,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 92
+        },
+        {
+          "id": 85,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 92
+        },
+        {
+          "id": 86,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 84
+        },
+        {
+          "id": 87,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 94
+        },
+        {
+          "id": 88,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 84
+        },
+        {
+          "id": 89,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 86
+        },
+        {
+          "id": 90,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 98
+        },
+        {
+          "id": 91,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 84
+        },
+        {
+          "id": 92,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 36
+        },
+        {
+          "id": 93,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 90
+        },
+        {
+          "id": 94,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 53,
+          "outputTokens": 86
+        },
+        {
+          "id": 95,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 58,
+          "outputTokens": 30
+        },
+        {
+          "id": 96,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 88
+        },
+        {
+          "id": 97,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 58,
+          "outputTokens": 88
+        },
+        {
+          "id": 98,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 90
+        },
+        {
+          "id": 99,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 88
+        },
+        {
+          "id": 100,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 61
+        },
+        {
+          "id": 101,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 56,
+          "outputTokens": 88
+        },
+        {
+          "id": 102,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 92
+        },
+        {
+          "id": 103,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 61
+        },
+        {
+          "id": 104,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 32
+        },
+        {
+          "id": 105,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 67
+        },
+        {
+          "id": 106,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 63
+        },
+        {
+          "id": 107,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 94
+        },
+        {
+          "id": 108,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 100
+        },
+        {
+          "id": 109,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 106
+        },
+        {
+          "id": 110,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 88
+        },
+        {
+          "id": 111,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 1
+        },
+        {
+          "id": 112,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 98
+        },
+        {
+          "id": 113,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 59
+        },
+        {
+          "id": 114,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 86
+        },
+        {
+          "id": 115,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 88
+        },
+        {
+          "id": 116,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 30
+        },
+        {
+          "id": 117,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 86
+        },
+        {
+          "id": 118,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 56,
+          "outputTokens": 92
+        },
+        {
+          "id": 119,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 77
+        },
+        {
+          "id": 120,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 57,
+          "outputTokens": 1
+        },
+        {
+          "id": 121,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 54,
+          "outputTokens": 90
+        },
+        {
+          "id": 122,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 58,
+          "outputTokens": 98
+        },
+        {
+          "id": 123,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 98
+        },
+        {
+          "id": 124,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 92
+        },
+        {
+          "id": 125,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 92
+        },
+        {
+          "id": 126,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 98
+        },
+        {
+          "id": 127,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 67,
+          "outputTokens": 34
+        },
+        {
+          "id": 128,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 32
+        },
+        {
+          "id": 129,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 62,
+          "outputTokens": 84
+        },
+        {
+          "id": 130,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 62,
+          "outputTokens": 1
+        },
+        {
+          "id": 131,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 69,
+          "outputTokens": 71
+        },
+        {
+          "id": 132,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 63,
+          "outputTokens": 1
+        },
+        {
+          "id": 133,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 38
+        },
+        {
+          "id": 134,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 90
+        },
+        {
+          "id": 135,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 61,
+          "outputTokens": 1
+        },
+        {
+          "id": 136,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 67
+        },
+        {
+          "id": 137,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 40
+        },
+        {
+          "id": 138,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 63,
+          "outputTokens": 1
+        },
+        {
+          "id": 139,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 62,
+          "outputTokens": 59
+        },
+        {
+          "id": 140,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 57
+        },
+        {
+          "id": 141,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 65,
+          "outputTokens": 90
+        },
+        {
+          "id": 142,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 59,
+          "outputTokens": 65
+        },
+        {
+          "id": 143,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 66,
+          "outputTokens": 51
+        },
+        {
+          "id": 144,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 90
+        },
+        {
+          "id": 145,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 62,
+          "outputTokens": 26
+        },
+        {
+          "id": 146,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 82
+        },
+        {
+          "id": 147,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 30
+        },
+        {
+          "id": 148,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 1
+        },
+        {
+          "id": 149,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 64,
+          "outputTokens": 30
+        },
+        {
+          "id": 150,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 55
+        },
+        {
+          "id": 151,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 86
+        },
+        {
+          "id": 152,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 62,
+          "outputTokens": 92
+        },
+        {
+          "id": 153,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 63
+        },
+        {
+          "id": 154,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 84
+        },
+        {
+          "id": 155,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 67
+        },
+        {
+          "id": 156,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 34
+        },
+        {
+          "id": 157,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 73
+        },
+        {
+          "id": 158,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 82
+        },
+        {
+          "id": 159,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 62,
+          "outputTokens": 86
+        },
+        {
+          "id": 160,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 66,
+          "outputTokens": 90
+        },
+        {
+          "id": 161,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 1
+        },
+        {
+          "id": 162,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 58,
+          "outputTokens": 84
+        },
+        {
+          "id": 163,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 62,
+          "outputTokens": 94
+        },
+        {
+          "id": 164,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 55
+        },
+        {
+          "id": 165,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 30
+        },
+        {
+          "id": 166,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 64,
+          "outputTokens": 30
+        },
+        {
+          "id": 167,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 61,
+          "outputTokens": 1
+        },
+        {
+          "id": 168,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 92
+        },
+        {
+          "id": 169,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 59,
+          "outputTokens": 82
+        },
+        {
+          "id": 170,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 66,
+          "outputTokens": 92
+        },
+        {
+          "id": 171,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 102
+        },
+        {
+          "id": 172,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 61
+        },
+        {
+          "id": 173,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 60,
+          "outputTokens": 30
+        },
+        {
+          "id": 174,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 60,
+          "outputTokens": 90
+        },
+        {
+          "id": 175,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 64,
+          "outputTokens": 96
+        },
+        {
+          "id": 176,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 63,
+          "outputTokens": 84
+        },
+        {
+          "id": 177,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 61,
+          "outputTokens": 100
+        },
+        {
+          "id": 178,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 65,
+          "outputTokens": 88
+        },
+        {
+          "id": 179,
+          "positive": true,
+          "hit": true,
+          "commandTokens": 57,
+          "outputTokens": 28
+        },
+        {
+          "id": 180,
+          "positive": true,
+          "hit": false,
+          "commandTokens": 62,
+          "outputTokens": 1
+        },
+        {
+          "id": 181,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 182,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 183,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 184,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 185,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 46,
+          "outputTokens": 34
+        },
+        {
+          "id": 186,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 187,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 46,
+          "outputTokens": 1
+        },
+        {
+          "id": 188,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 48,
+          "outputTokens": 61
+        },
+        {
+          "id": 189,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 190,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 191,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 192,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 193,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 194,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 195,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 196,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 197,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 55,
+          "outputTokens": 1
+        },
+        {
+          "id": 198,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 199,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 200,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 201,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 202,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 203,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 204,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 205,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 46,
+          "outputTokens": 1
+        },
+        {
+          "id": 206,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 207,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 208,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 209,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 210,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 211,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 212,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 213,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 214,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 215,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 216,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 217,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 1
+        },
+        {
+          "id": 218,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 219,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 220,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 221,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 222,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 48,
+          "outputTokens": 1
+        },
+        {
+          "id": 223,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 1
+        },
+        {
+          "id": 224,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 225,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 47,
+          "outputTokens": 1
+        },
+        {
+          "id": 226,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 227,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 228,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 51,
+          "outputTokens": 1
+        },
+        {
+          "id": 229,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 230,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        },
+        {
+          "id": 231,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 52,
+          "outputTokens": 1
+        },
+        {
+          "id": 232,
+          "positive": false,
+          "hit": false,
+          "commandTokens": 54,
+          "outputTokens": 30
+        },
+        {
+          "id": 233,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 234,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 49,
+          "outputTokens": 1
+        },
+        {
+          "id": 235,
+          "positive": false,
+          "hit": true,
+          "commandTokens": 50,
+          "outputTokens": 1
+        }
+      ]
+    }
+  ],
+  "node": "v26.15.1"
+}

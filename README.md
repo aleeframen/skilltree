@@ -6,13 +6,14 @@
 
 **Find the right local skill for a task in Codex or Claude Code.**
 
-Index one folder or thousands of skills. Search in plain language, see why a skill matched,<br>
-and open the original instructions without moving the files.
+Search thousands of skills in plain language and open the original instructions.<br>
+In a local Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
+**89.4% fewer discovery tokens** across 218 searches. [See the measurements](#benchmarks)
 
-![Version](https://img.shields.io/badge/version-0.3.1-18354a?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.4.0-18354a?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-187953?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-187953?style=flat-square)
-![Status](https://img.shields.io/badge/status-experimental-96600d?style=flat-square)
+[![Codex CLI discovery benchmark](https://img.shields.io/badge/Codex_CLI-benchmarked-187953?style=flat-square)](docs/evaluation.md)
 
 [Quick start](#quick-start) · [Agent setup](#agent-setup) · [Benchmarks](#benchmarks) · [Guide](docs/guide.md)
 
@@ -71,9 +72,25 @@ The host decides when to invoke the router automatically. Keep the checkout in p
 
 ## Benchmarks
 
-![Estimated discovery tokens by skill count. At 3,727 skills, native Codex used an estimated 7,340 tokens versus 1,085 with SkillTree.](docs/assets/skilltree-scaling.svg)
+### How much text does the model need to find a skill?
 
-At 3,727 skills, estimated discovery tokens fell from **7,340 with native Codex to 1,085 with isolated SkillTree** (85.2% fewer). We estimated one token per four UTF-8 bytes and included one modeled lookup. The [evaluation guide](docs/evaluation.md) covers all nine sizes and explains how to measure actual model usage.
+We counted the Codex CLI skill list and the text of actual SkillTree searches with `o200k_base`. At 3,727 skills, native discovery exposed 445 user skills. Isolated SkillTree could search the entire catalog.
+
+| Discovery text per task | Tokens |
+| --- | ---: |
+| Native Codex skill list | 10,030 |
+| Isolated Codex skill list | 804 |
+| SkillTree adapter | 148 |
+| Search command and output, mean of 218 searches | 112 |
+| **Isolated total** | **1,064** |
+
+That saves **8,966 discovery tokens per task** under a one-lookup comparison. The result requires [isolated discovery](bench/TOKENS.md). Simply installing the router beside a large collection can leave it out of the visible list.
+
+![Discovery tokens by collection size for native Codex and isolated SkillTree](docs/assets/skilltree-scaling.svg)
+
+The graph repeats the same 18 queries at nine sizes. Its full-size mean is 1,046 tokens. The table uses a separate, broader set of 218 queries. Neither experiment measures total model usage, response time or cost. [Reproduce the benchmark](docs/evaluation.md) or run `node bench/verify.mjs` to check the published arithmetic and graph.
+
+### How often does the router find the right skill?
 
 On Windows with **3,727 indexed skills**, we tested 163 tasks with known targets and 55 unrelated requests. The right mode depends on how often you want the router to abstain.
 
@@ -84,7 +101,7 @@ On Windows with **3,727 indexed skills**, we tested 163 tasks with known targets
 | **Adaptive (default)** | **82.2%** | **5.5%** |
 | Strict hybrid | 74.8% | 1.8% |
 
-These tests measure retrieval. They do not establish an improvement in model answers or billed tokens. Adding the router alongside native discovery can increase context use. See the [isolated profile comparison](bench/TOKENS.md) before optimizing for context size.
+The default CLI returned an accepted skill for 134 of 163 targeted searches and made three unwanted suggestions on 55 controls. The name-overlap baseline above is a simple ranking algorithm. Native Codex answer quality was not evaluated.
 
 [Full results](docs/benchmarks.md) · [Methodology](bench/README.md) · [Raw data](bench/windows-v2.json)
 

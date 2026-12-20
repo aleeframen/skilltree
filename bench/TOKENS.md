@@ -1,5 +1,7 @@
 # Measuring routing overhead
 
+For the measured v0.4.0 result, see the [counted discovery benchmark](../docs/evaluation.md). Run `node bench/verify.mjs` to replay its arithmetic. The older `tokens` command below is a separate exploratory estimate.
+
 Three measurements answer different questions. A rendered skill list measures discovery overhead. A tokenizer counts the prepared text. A client usage log reports what the service actually processed across model calls. Only the last can establish end-to-end consumption. Keep logs and profiles private.
 
 ## Isolated local Codex profile

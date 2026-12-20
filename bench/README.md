@@ -1,5 +1,7 @@
 # Reading the local benchmark
 
+For the 380 CLI searches and tokenized Codex skill sections, see the [discovery evaluation](../docs/evaluation.md). The ranking benchmarks below evaluate retrieval separately.
+
 Version 2 adds `expanded` with 108 technical tasks, 55 other specialist tasks and 55 unrelated controls in panel.mjs and extras.mjs. These are independently authored evaluation prompts, not real user traffic. Positive tasks without installed targets are excluded. Adaptive mode is measured in every panel. Vector mode is measured only on the expanded panel and includes a separate index build time. Default routing settings are used for comparability. See [results](../docs/benchmarks.md).
 
 The benchmark uses only the supplied index and the fixed probes in [cases.mjs](cases.mjs). No model calls, telemetry or file changes are involved. The output contains aggregate results. The probe set was written separately from the ranking implementation, using public skill names and inspecting metadata to check applicability. Once used to tune a router it becomes a regression set. Create fresh, unseen probes before making generalization claims.

@@ -21,7 +21,7 @@ node skilltree.mjs [--project DIR | --global] COMMAND [options]
   install codex|claude|both create local project adapters
   restore codex|claude|both remove unchanged adapters
   doctor | benchmark | tokens [native.json only.json both.json]
-  evaluate --scaling --bin PATH | evaluate --pilot --host codex|claude
+  evaluate --scaling --bin PATH [--vocab FILE] | evaluate --pilot --host codex|claude
   report FILE --html [--out DIR]
   profile DIR               generate a new isolated Codex home
   usage FILE.jsonl | compare codex|claude NATIVE_LOG ROUTED_LOG
@@ -39,7 +39,7 @@ async function run() {
   const {values: flags,positionals:[cmd,...args]} = parseArgs({
     allowPositionals:true, options:{
       ...Object.fromEntries(['live','scaling','pilot','html','preflight'].map(k=>[k,{type:'boolean'}])),
-      ...Object.fromEntries(['bin','host','work','model','repeats','size','seed','out','renders'].map(k=>[k,{type:'string'}])),
+      ...Object.fromEntries(['bin','host','work','model','repeats','size','seed','out','renders','vocab'].map(k=>[k,{type:'string'}])),
       project:{type:'string'},group:{type:'string'},mode:{type:'string'},limit:{type:'string'},
       global:{type:'boolean'},fresh:{type:'boolean'},compact:{type:'boolean'},
       json:{type:'boolean'},cached:{type:'boolean'},strict:{type:'boolean'},help:{type:'boolean',short:'h'}
