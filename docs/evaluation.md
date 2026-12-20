@@ -1,20 +1,20 @@
-# SkillTree 0.3.0 · Evaluation guide
+# SkillTree 0.3.1 · Evaluation guide
 
 ## What was measured locally
 
-The [scaling graph](assets/skilltree-scaling.svg) shows the size of the discovery text rendered by Codex CLI 0.144.0-alpha.4 on Windows. The isolated line includes one modeled lookup. These are bytes of text. They do not establish a reduction in real API tokens, cost or time to solve a task.
+The [scaling graph](assets/skilltree-scaling.svg) compares estimated discovery tokens for native Codex and isolated SkillTree using the v0.3.0 Windows measurements. Each estimate divides the UTF-8 byte count by four and rounds up. The SkillTree series includes one modeled lookup. Actual end-to-end token use and billing remain unmeasured.
 
-| Skills | Native user entries visible | Native bytes | Isolated bytes | Less text |
+| Skills | Native user entries visible | Native est. tokens | With SkillTree est. tokens | Fewer est. tokens |
 | ---: | ---: | ---: | ---: | ---: |
-| 10 | 10 | 6,331 | 4,248 | 32.9% |
-| 25 | 25 | 11,256 | 4,248 | 62.3% |
-| 50 | 50 | 19,012 | 4,248 | 77.7% |
-| 100 | 100 | 25,100 | 4,260 | 83.0% |
-| 250 | 250 | 30,253 | 4,298 | 85.8% |
-| 500 | 456 | 29,328 | 4,322 | 85.3% |
-| 1,000 | 452 | 29,338 | 4,334 | 85.2% |
-| 2,000 | 442 | 29,394 | 4,337 | 85.2% |
-| 3,727 | 445 | 29,357 | 4,337 | 85.2% |
+| 10 | 10 | 1,583 | 1,062 | 32.9% |
+| 25 | 25 | 2,814 | 1,062 | 62.3% |
+| 50 | 50 | 4,753 | 1,062 | 77.7% |
+| 100 | 100 | 6,275 | 1,065 | 83.0% |
+| 250 | 250 | 7,564 | 1,075 | 85.8% |
+| 500 | 456 | 7,332 | 1,081 | 85.3% |
+| 1,000 | 452 | 7,335 | 1,084 | 85.2% |
+| 2,000 | 442 | 7,349 | 1,085 | 85.2% |
+| 3,727 | 445 | 7,340 | 1,085 | 85.2% |
 
 The native list flattened as Codex shortened its entries and omitted some skills. Adding the router to the same project folder as all 3,727 skills left it out of the visible listing. Treat this as a failed coexistence setup. In a different layout or client version the result may change.
 
@@ -24,7 +24,7 @@ The native list flattened as Codex shortened its entries and omitted some skills
 - Each temporary project contains copies of skill names and descriptions, without original executable content. Temporary Codex homes mask the global collection. Running debug prompt-input gives the UTF-8 length of the skills section including built-ins. Counting file references and subtracting the baseline gives the visible user entries. Using only configuration masks for sampling was unreliable, so those preliminary runs were discarded.
 - The isolated list was rendered once. Its 3,410 bytes are common to every size. For each size add 635 bytes of adapter text and the average command plus compact results for eight targeted prompts and ten controls. At full size the latter averaged 292 bytes. The test uses the original local paths in the shortlist. Agent summaries and filesystem paths can differ.
 - Each query uses adaptive routing, with three results at most. All eight anchored tasks had an accepted top-three result at all sizes. The ten controls produced no suggestions. These small regression probes cannot estimate general accuracy. Local warm timings cover five sweeps after building the index. They exclude the model, process startup, scanning, SQLite and final file eligibility checks.
-- One token per four UTF-8 bytes is an optional approximation in the HTML report. File paths and punctuation can skew it substantially. Tool protocol, specialist instructions, repeated turns, cached context and answers are excluded.
+- The HTML report opens in token view. Select **Show measured bytes** to inspect the underlying text sizes. File paths and punctuation can skew it substantially. Tool protocol, specialist instructions, repeated turns, cached context and answers are excluded.
 - The separate four-arm Codex pilot preflight exposed the intended fixtures. Running the real CLI lookup found all six target files and suggested one unnecessary file on four controls. There were no paid host trials. Claude behavior was tested with simulated logs only.
 
 [Raw renders](../bench/data/renders.json) · [Results](../bench/data/results.json) · [Preflight](../bench/data/preflight.json)

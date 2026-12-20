@@ -33,7 +33,14 @@ test('offline measurements include adapter and lookup, never full user paths',()
   hidden.results.find(x=>x.condition==='both').router=false;
   assert.equal(analyzeScale(rows,hidden).coexistBytes,null);
   assert.doesNotMatch(graph(r),/NaN|Infinity|\/tmp\//);
-  assert.match(html(r),/Show estimated tokens/);
+  assert.match(html(r),/Show measured bytes<\/button>/);
+  assert.match(graph(r),/Estimated tokens used/);
+  assert.match(graph(r),/Number of skills/);
+  assert.match(graph(r),/Native Codex/);
+  assert.match(graph(r),/With SkillTree/);
+  assert.match(graph(r),/3,075 tokens/);
+  assert.equal(graph(r).match(/<polyline/g).length,2);
+  assert.match(graph(r,false),/Text size \(kB\)/);
   assert.throws(()=>analyzeScale(rows,{...raw,results:raw.results.slice(1)}));
 });
 test('renderer measures UTF8 and rejects unrelated messages',()=>{
