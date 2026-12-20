@@ -6,6 +6,16 @@ For a 3,727-skill collection, the native Codex skills section contained **10,030
 
 The test counts ordinary text with the o200k_base vocabulary. It does not measure how many calls an agent chooses to make, whether it completes tasks faster or how many tokens a provider bills. A different host version, skill mix, working directory, model or number of lookups can change the result. These numbers apply to Codex CLI only.
 
+## Benchmark collection
+
+**Source** — Agentic Awesome Skills contributors, [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills), maintained by sickn33. Credit also goes to the [original skill authors](https://github.com/sickn33/agentic-awesome-skills/tree/main/skills). See the project's [citation guidance](https://github.com/sickn33/agentic-awesome-skills/blob/main/docs/research/README.md#how-to-cite) and [licensing notes](https://github.com/sickn33/agentic-awesome-skills#license).
+
+The local snapshot contained 3,727 indexed names. We used names and descriptions for discovery and scored returned names against the task lists. We did not execute the specialist instructions or redistribute the collection. The benchmark compared native Codex discovery with isolated SkillTree. AAS Core was not an evaluation arm.
+
+The original install did not preserve a verified upstream tag or commit in the benchmark records. To check a local index against the saved full-size benchmark index, run `node bench/verify.mjs --index .skilltree/index.sqlite`. It compares a SHA-256 digest of the sorted name and description pairs. This checks metadata only. Paths, groups, skill bodies and the upstream revision are outside the digest. Future runs should record the release tag, full commit and selected relative paths alongside the private index.
+
+All names were unique. Two pairs shared descriptions. After removing front matter and trimming whitespace, the instructions matched for `internal-comms-community` and `internal-comms-anthropic`, but differed for `reel-zach-3d-films` and `reel-zach-d-films`. We retained all four entries because identical descriptions alone cannot establish that two skills are interchangeable.
+
 ## Two experiments
 
 The [scaling chart](assets/skilltree-scaling.svg) uses eight targeted prompts and ten unrelated controls per collection. The same prompts appear at every size. The token range shows the smallest and largest individual routed result, including the fixed section and adapter. A single native section was captured for each size.

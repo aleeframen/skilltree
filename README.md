@@ -72,6 +72,8 @@ The host decides when to invoke the router automatically. Keep the checkout in p
 
 ## Benchmarks
 
+The 3,727 skills in this benchmark came from [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills). Thanks to **sickn33**, the collection's contributors and the original skill authors. [Collection details and credits](docs/evaluation.md#benchmark-collection)
+
 ### How much text does the model need to find a skill?
 
 We counted the Codex CLI skill list and the text of actual SkillTree searches with `o200k_base`. At 3,727 skills, native discovery exposed 445 user skills. Isolated SkillTree could search the entire catalog.
@@ -104,6 +106,21 @@ On Windows with **3,727 indexed skills**, we tested 163 tasks with known targets
 The default CLI returned an accepted skill for 134 of 163 targeted searches and made three unwanted suggestions on 55 controls. The name-overlap baseline above is a simple ranking algorithm. Native Codex answer quality was not evaluated.
 
 [Full results](docs/benchmarks.md) · [Methodology](bench/README.md) · [Raw data](bench/windows-v2.json)
+
+## Using SkillTree with Agentic Awesome Skills
+
+[AAS Core](https://github.com/sickn33/agentic-awesome-skills/blob/main/docs/users/aas-core.md) can search the AAS catalog, compare candidates and validate a selection. If you already use it for that workflow, you can skip installing a second router.
+
+Use SkillTree when you want one local ranking across AAS, private team skills and standalone folders. Point it at an existing checkout instead of copying skills into each client's discovery directory.
+
+```sh
+node skilltree.mjs init "/path/to/agentic-awesome-skills/skills" "/path/to/team/skills"
+node skilltree.mjs duplicates
+```
+
+For an initialized project, use `add` in place of `init`. The duplicates command flags shared names and leaves the files intact.
+
+The benchmark compares SkillTree with native Codex discovery. It does not compare the two routers.
 
 ## Development
 

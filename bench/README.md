@@ -1,5 +1,7 @@
 # Reading the local benchmark
 
+The published 3,727-skill runs used [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills). See [credits and snapshot verification](../docs/evaluation.md#benchmark-collection). Local runs use the collection you index.
+
 For the 380 CLI searches and tokenized Codex skill sections, see the [discovery evaluation](../docs/evaluation.md). The ranking benchmarks below evaluate retrieval separately.
 
 Version 2 adds `expanded` with 108 technical tasks, 55 other specialist tasks and 55 unrelated controls in panel.mjs and extras.mjs. These are independently authored evaluation prompts, not real user traffic. Positive tasks without installed targets are excluded. Adaptive mode is measured in every panel. Vector mode is measured only on the expanded panel and includes a separate index build time. Default routing settings are used for comparability. See [results](../docs/benchmarks.md).

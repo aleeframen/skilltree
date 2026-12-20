@@ -1,5 +1,7 @@
 # SkillTree 0.2.0 evaluation
 
+The benchmark collection came from [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills). Thanks to its contributors and the original skill authors.
+
 Windows, Node 24.24.0, 3,727 indexed skills. Tests ran against disposable projects and profiles. Original specialist files were left in place.
 
 ## What changed
