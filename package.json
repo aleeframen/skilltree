@@ -1,8 +1,8 @@
 {
   "name": "skilltree-local-router",
   "private": true,
-  "version": "0.4.0",
-  "description": "Local skill routing for Codex and Claude Code. Isolated SkillTree used 89.4% fewer discovery tokens in a Codex CLI benchmark with 3,727 skills and 218 searches.",
+  "version": "0.5.0",
+  "description": "Route local skills across libraries in Codex and Claude Code with source tracking, duplicate filtering, compatibility checks and response budgets.",
   "type": "module",
   "engines": { "node": ">=24" },
   "bin": { "skilltree": "skilltree.mjs" },

@@ -9,14 +9,17 @@ import { compact, tokenStudy, compareUsage, compareLogs } from './bench/tokens.m
 import { buildRouter } from './lib/rank.mjs';
 import { projectGroups } from './lib/project.mjs';
 import { adapters } from './lib/adapters.mjs';
+import { provenance,duplicates,shortlist,compatibility,budgeted } from './lib/selection.mjs';
 
 const help = `SkillTree • Node 24+
 node skilltree.mjs [--project DIR | --global] COMMAND [options]
   init [DIR ...]            index trusted skill roots or discover user roots
   add DIR ...               register single skill folders or bulk sources
   scan | organize           refresh all configured roots
+  scan DIR                  refresh one registered root
+  check NAME ...            inspect declared conflicts and dependencies
   groups | review | duplicates
-  list [--group GROUP]      list skill metadata
+  list [--group GROUP] [--root DIR]  list skill metadata
   search | explain QUERY    rank by task, with evidence
   install codex|claude|both create local project adapters
   restore codex|claude|both remove unchanged adapters
@@ -26,6 +29,7 @@ node skilltree.mjs [--project DIR | --global] COMMAND [options]
   profile DIR               generate a new isolated Codex home
   usage FILE.jsonl | compare codex|claude NATIVE_LOG ROUTED_LOG
 Options: --json --compact --cached --fresh --strict --limit 3
+Search: --budget N [--vocab FILE] --keep-duplicates
 Modes: --mode adaptive|keyword|semantic|hybrid|vector
 Use -- before free text to avoid parsing it as options.`;
 
@@ -41,6 +45,7 @@ async function run() {
       ...Object.fromEntries(['live','scaling','pilot','html','preflight'].map(k=>[k,{type:'boolean'}])),
       ...Object.fromEntries(['bin','host','work','model','repeats','size','seed','out','renders','vocab'].map(k=>[k,{type:'string'}])),
       project:{type:'string'},group:{type:'string'},mode:{type:'string'},limit:{type:'string'},
+      budget:{type:'string'},root:{type:'string'},'keep-duplicates':{type:'boolean'},
       global:{type:'boolean'},fresh:{type:'boolean'},compact:{type:'boolean'},
       json:{type:'boolean'},cached:{type:'boolean'},strict:{type:'boolean'},help:{type:'boolean',short:'h'}
     }
@@ -83,7 +88,8 @@ async function run() {
     db.exec('PRAGMA busy_timeout=5000');
     const refresh = () => scan(db,roots,config);
     if (['init','add','scan','organize'].includes(cmd)) {
-      const summary = refresh();
+      if(cmd==='scan' && args.length>1)throw Error('Specify one configured root or omit it for a full scan');
+      const summary = cmd==='scan' && args.length ? scan(db,roots,config,resolve(args[0])) : refresh();
       if (cmd === 'init' || cmd === 'add') save(configFile,config);
       return summary;
     }
@@ -92,13 +98,15 @@ async function run() {
         ? fastScan(db,roots,config,config.cacheMs ?? 30000) : refresh();
       if (report.warnings?.length) console.error(report.warnings.length+' scan warnings. Run scan for details.');
     }
-    const all = list(db);
-    const rows = flags.group ? all.filter(r=>r.groups.includes(flags.group)) : all;
+    const all = provenance(list(db),roots,config.sources);
+    const root=flags.root && realpathSync(flags.root);
+    if(root && !roots.includes(root))throw Error('Unknown skill root');
+    const rows = all.filter(r=>(!flags.group||r.groups.includes(flags.group))&&(!root||r.root===root));
     const context = projectGroups(flags.global ? process.cwd() : project);
     switch(cmd) {
       case 'evaluate': return (await import('./bench/evaluate.mjs')).evaluate(rows,flags);
       case 'profile': {
-        if (args.length!==1 || !all.length || flags.group) throw Error('Specify a new directory and a full index.');
+        if (args.length!==1 || !all.length || flags.group || root) throw Error('Specify a new directory and a full index.');
         const dir=resolve(args[0]);
         mkdirSync(dir,{recursive:false});
         const rules=all.map(r=>'[[skills.config]]\npath = '+JSON.stringify(r.path)+'\nenabled = false\n');
@@ -112,7 +120,8 @@ async function run() {
         .map(([k,v])=>[k,v.length]).sort((a,b)=>b[1]-a[1]));
       case 'list': return rows;
       case 'review': return rows.filter(r=>r.groups.includes('Uncategorized') || !r.description);
-      case 'duplicates': return Object.values(Object.groupBy(rows,r=>r.name.toLowerCase())).filter(v=>v.length>1).map(v=>({name:v[0].name,paths:v.map(r=>r.path)}));
+      case 'duplicates': return duplicates(rows);
+      case 'check': return compatibility(rows.filter(r=>args.includes(r.name)&&eligible(r.path)),args);
       case 'benchmark': return (await import('./bench/run.mjs')).benchmark(rows);
       case 'tokens': return tokenStudy(rows,config,flags.global,args);
       case 'search':
@@ -122,10 +131,14 @@ async function run() {
             !Number.isInteger(limit) || limit<1 || limit>100) throw Error(help);
         if(mode==='vector' && (flags.strict || config.strict)) throw Error('Strict filtering requires a lexical mode.');
         const route=mode==='vector' ? (await import('./lib/vectors.mjs')).buildVectorRouter(rows,config) : buildRouter(rows,config);
-        const matches=[];
-        for(const row of route(args.join(' '),{mode,limit:limit+6,projectGroups:context,strict:flags.strict})) {
-          if (eligible(row.path)) matches.push(row);
-          if (matches.length===limit) break;
+        const ranked=route(args.join(' '),{mode,limit:rows.length,projectGroups:context,strict:flags.strict});
+        const matches=shortlist(ranked,limit,eligible,flags['keep-duplicates']);
+        const budget=flags.budget??(cmd==='search'?config.budget:undefined);
+        if(budget!==undefined){
+          const vocab=flags.vocab??config.vocab;
+          const count=vocab?(await import('./bench/o200k.mjs')).tokenizer(flags.vocab?resolve(vocab):resolve(project,vocab)).count:undefined;
+          console.log(budgeted(matches,Number(budget),count,flags.compact));
+          return;
         }
         if (flags.compact) { console.log(compact(matches)); return; }
         if (flags.json || cmd==='explain') return matches;

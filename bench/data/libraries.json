@@ -1,0 +1,161 @@
+{
+  "revision": "b73b14ee447e54fc4f8d65cd9319157aa8fa3a28",
+  "digest": "142e37a53ff964f3c1539d50ab84c197588eddd1080f457367f8d8ee8eb246fa",
+  "results": {
+    "skilltree": {
+      "targets": 163,
+      "controls": 55,
+      "hits3": 134,
+      "hits20": 138,
+      "controlMatches": 3,
+      "flags": "AAAAAAAAAAAAAAAAAAAAAAA-AAA-AAAAAA-AAAAAAAA-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABB-A-AAABAAAAAAAAA-AAAAAAAA-AB-AAAAAA-A-A--AA--A--AA-AA--AAAAAAAAAAA-AAAA--AAAAA-AAAAAA-NNNNYNNYNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNYNNN"
+    },
+    "any": {
+      "targets": 163,
+      "controls": 55,
+      "hits3": 0,
+      "hits20": 0,
+      "controlMatches": 55,
+      "flags": "-------------------------------------------------------------------------------------------------------------------------------------------------------------------YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "eligibleTargets": 163
+    },
+    "all": {
+      "targets": 163,
+      "controls": 55,
+      "hits3": 0,
+      "hits20": 0,
+      "controlMatches": 0,
+      "flags": "-------------------------------------------------------------------------------------------------------------------------------------------------------------------NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "eligibleTargets": 0
+    }
+  },
+  "keywords": {
+    "skilltree": {
+      "targets": 12,
+      "controls": 0,
+      "hits3": 12,
+      "hits20": 12,
+      "controlMatches": 0,
+      "flags": "AAAAAAAAAAAA"
+    },
+    "any": {
+      "targets": 12,
+      "controls": 0,
+      "hits3": 0,
+      "hits20": 2,
+      "controlMatches": 0,
+      "flags": "---B-B------"
+    },
+    "all": {
+      "targets": 12,
+      "controls": 0,
+      "hits3": 10,
+      "hits20": 10,
+      "controlMatches": 0,
+      "flags": "AAAA-AAAAA-A"
+    }
+  },
+  "sampleDigests": {
+    "anthropics/skills": "8078321ea0ea4c90f6955a3159cf6f39506b1205de1df962e666a998b98964ee",
+    "openai/skills": "10922d5213923b5f06017c302dd80a76e89a24e4dae004161988c051f4a11c13"
+  },
+  "mixedSize": 3739,
+  "probes": [
+    {
+      "repo": "anthropics/skills",
+      "name": "docx",
+      "query": "Format a Word document with a table of contents",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "anthropics/skills",
+      "name": "pdf",
+      "query": "Merge PDF files and rotate pages",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "anthropics/skills",
+      "name": "pptx",
+      "query": "Create slides for a PowerPoint presentation",
+      "single": true,
+      "mixed": false,
+      "nameOnly": false
+    },
+    {
+      "repo": "anthropics/skills",
+      "name": "xlsx",
+      "query": "Clean a spreadsheet and fix Excel formulas",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "anthropics/skills",
+      "name": "frontend-design",
+      "query": "Design a distinctive frontend landing page",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "anthropics/skills",
+      "name": "webapp-testing",
+      "query": "Test a local web application with Playwright",
+      "single": true,
+      "mixed": false,
+      "nameOnly": true
+    },
+    {
+      "repo": "openai/skills",
+      "name": "gh-fix-ci",
+      "query": "Debug failing GitHub Actions CI checks",
+      "single": true,
+      "mixed": false,
+      "nameOnly": false
+    },
+    {
+      "repo": "openai/skills",
+      "name": "gh-address-comments",
+      "query": "Address review comments on a pull request",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "openai/skills",
+      "name": "playwright",
+      "query": "Automate a browser from the terminal using Playwright",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "openai/skills",
+      "name": "screenshot",
+      "query": "Capture a desktop screenshot of a window",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "openai/skills",
+      "name": "transcribe",
+      "query": "Transcribe audio with speaker labels",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    },
+    {
+      "repo": "openai/skills",
+      "name": "openai-docs",
+      "query": "Find current official OpenAI API documentation",
+      "single": true,
+      "mixed": true,
+      "nameOnly": true
+    }
+  ]
+}

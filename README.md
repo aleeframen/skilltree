@@ -7,10 +7,10 @@
 **Find the right local skill for a task in Codex or Claude Code.**
 
 Search thousands of skills in plain language and open the original instructions.<br>
-In a local Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
+In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
 **89.4% fewer discovery tokens** across 218 searches. [See the measurements](#benchmarks)
 
-![Version](https://img.shields.io/badge/version-0.4.0-18354a?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.5.0-18354a?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-187953?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-187953?style=flat-square)
 [![Codex CLI discovery benchmark](https://img.shields.io/badge/Codex_CLI-benchmarked-187953?style=flat-square)](docs/evaluation.md)
@@ -46,6 +46,18 @@ node skilltree.mjs explain "review a database migration"
 
 Already have local skills? Skip the examples and run `node skilltree.mjs init` once to discover existing user and project folders. The [guide](docs/guide.md) covers custom groups, manual overrides and refresh behavior.
 
+## Working across libraries
+
+Version 0.5.0 tracks authors and sources, filters repeated instructions from search results and supports a response budget. Refresh one library or check a proposed combination before opening the instructions.
+
+```sh
+node skilltree.mjs scan "/path/to/skills"
+node skilltree.mjs search --root "/path/to/skills" --budget 500 "review a migration"
+node skilltree.mjs check migration-review schema-audit
+```
+
+The budget uses a conservative UTF-8 byte ceiling by default. Add `--vocab FILE` for an exact local o200k_base token count. Compatibility checks rely on declared metadata. [Configuration and limits](docs/guide.md#multiple-libraries)
+
 ## Agent setup
 
 From the checkout, point SkillTree at an existing project and a collection you trust.
@@ -72,7 +84,13 @@ The host decides when to invoke the router automatically. Keep the checkout in p
 
 ## Benchmarks
 
-The 3,727 skills in this benchmark came from [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills). Thanks to **sickn33**, the collection's contributors and the original skill authors. [Collection details and credits](docs/evaluation.md#benchmark-collection)
+The original 3,727 skills came from [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills). Thanks to **sickn33**, the collection's contributors and the original skill authors. [Collection details and credits](docs/evaluation.md#benchmark-collection)
+
+### How well does routing work across libraries?
+
+In v0.5.0, we added six samples each from [Anthropic](https://github.com/anthropics/skills) and [OpenAI](https://github.com/openai/skills). The intended skill from the correct source appeared in the top three for **9 of 12 requests** across 3,739 entries and **12 of 12** when searching only the intended six-skill library. One mixed search returned a matching name from another source.
+
+The [retrieval comparison](docs/libraries.md) also tests AAS Core's literal search on the same 3,727 names and descriptions. It separates short keyword searches from full task descriptions.
 
 ### How much text does the model need to find a skill?
 
@@ -118,9 +136,9 @@ node skilltree.mjs init "/path/to/agentic-awesome-skills/skills" "/path/to/team/
 node skilltree.mjs duplicates
 ```
 
-For an initialized project, use `add` in place of `init`. The duplicates command flags shared names and leaves the files intact.
+For an initialized project, use `add` in place of `init`. The duplicates command flags shared names and matching instruction bodies and leaves the files intact.
 
-The benchmark compares SkillTree with native Codex discovery. It does not compare the two routers.
+The token graph compares SkillTree with native Codex discovery only.
 
 ## Development
 
