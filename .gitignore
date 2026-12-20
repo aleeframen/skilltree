@@ -1,4 +1,5 @@
 .skilltree/
+.skilltree-eval/
 benchmark-results.json
 *.jsonl
 *.sqlite*

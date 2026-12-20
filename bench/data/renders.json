@@ -1,0 +1,93 @@
+{
+  "schema": 2,
+  "seed": 117,
+  "count": 3727,
+  "platform": "win32",
+  "results": [
+    {
+      "condition": "native",
+      "size": 25,
+      "bytes": 11256,
+      "entries": 30,
+      "router": false
+    },
+    {
+      "condition": "baseline",
+      "size": 0,
+      "bytes": 3178,
+      "entries": 5,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 10,
+      "bytes": 6331,
+      "entries": 15,
+      "router": false
+    },
+    {
+      "condition": "routed",
+      "size": 0,
+      "bytes": 3410,
+      "entries": 6,
+      "router": true
+    },
+    {
+      "condition": "native",
+      "size": 50,
+      "bytes": 19012,
+      "entries": 55,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 100,
+      "bytes": 25100,
+      "entries": 105,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 1000,
+      "bytes": 29338,
+      "entries": 457,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 500,
+      "bytes": 29328,
+      "entries": 461,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 250,
+      "bytes": 30253,
+      "entries": 255,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 2000,
+      "bytes": 29394,
+      "entries": 447,
+      "router": false
+    },
+    {
+      "condition": "native",
+      "size": 3727,
+      "bytes": 29357,
+      "entries": 450,
+      "router": false
+    },
+    {
+      "condition": "both",
+      "size": 3727,
+      "bytes": 29357,
+      "entries": 450,
+      "router": false
+    }
+  ],
+  "client": "codex-cli 0.144.0-alpha.4"
+}

@@ -1,0 +1,100 @@
+{
+  "host": "codex",
+  "size": 10,
+  "fixtureSkills": 6,
+  "repeats": 1,
+  "seed": 117,
+  "calls": 40,
+  "version": "codex-cli 0.144.0-alpha.4",
+  "visibility": {
+    "native": {
+      "bytes": 7576,
+      "router": false,
+      "visibleFixtures": 6
+    },
+    "baseline": {
+      "bytes": 3213,
+      "router": false,
+      "visibleFixtures": 0
+    },
+    "both": {
+      "bytes": 7769,
+      "router": true,
+      "visibleFixtures": 6
+    },
+    "routed": {
+      "bytes": 3440,
+      "router": true,
+      "visibleFixtures": 0
+    }
+  },
+  "preflight": true,
+  "live": false,
+  "trials": [],
+  "local": [
+    {
+      "id": "queue",
+      "expected": "pilot-queue",
+      "matches": [
+        "pilot-queue"
+      ]
+    },
+    {
+      "id": "avatar",
+      "expected": "pilot-avatar",
+      "matches": [
+        "pilot-avatar"
+      ]
+    },
+    {
+      "id": "backup",
+      "expected": "pilot-backup",
+      "matches": [
+        "pilot-backup"
+      ]
+    },
+    {
+      "id": "region",
+      "expected": "pilot-region",
+      "matches": [
+        "pilot-region"
+      ]
+    },
+    {
+      "id": "schema",
+      "expected": "pilot-schema",
+      "matches": [
+        "pilot-schema"
+      ]
+    },
+    {
+      "id": "layout",
+      "expected": "pilot-layout",
+      "matches": [
+        "pilot-layout"
+      ]
+    },
+    {
+      "id": "slice",
+      "expected": null,
+      "matches": [
+        "python-testing-patterns"
+      ]
+    },
+    {
+      "id": "join",
+      "expected": null,
+      "matches": []
+    },
+    {
+      "id": "sort",
+      "expected": null,
+      "matches": []
+    },
+    {
+      "id": "math",
+      "expected": null,
+      "matches": []
+    }
+  ]
+}

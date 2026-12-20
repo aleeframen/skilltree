@@ -9,7 +9,7 @@
 Index one folder or thousands of skills. Search in plain language, see why a skill matched,<br>
 and open the original instructions without moving the files.
 
-![Version](https://img.shields.io/badge/version-0.2.0-18354a?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-18354a?style=flat-square)
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-187953?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-187953?style=flat-square)
 ![Status](https://img.shields.io/badge/status-experimental-96600d?style=flat-square)
@@ -70,6 +70,10 @@ The host decides when to invoke the router automatically. Keep the checkout in p
 3. **Select.** The adapter returns a compact shortlist. The agent can read the selected file in its original directory. Review unfamiliar skills before using them.
 
 ## Benchmarks
+
+![Skill discovery text by collection size, comparing native Codex and an isolated router](docs/assets/skilltree-scaling.svg)
+
+At 3,727 skills the Codex discovery section occupied 29.36 kB. An isolated router plus a modeled lookup occupied 4.34 kB. This comparison covers discovery text only. See the [evaluation guide](docs/evaluation.md) for the nine sizes, exact scope, and a paired pilot that can measure actual usage.
 
 On Windows with **3,727 indexed skills**, we tested 163 tasks with known targets and 55 unrelated requests. The right mode depends on how often you want the router to abstain.
 
