@@ -10,7 +10,9 @@ Search thousands of skills in plain language and open the original instructions.
 In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
 **89.4% fewer discovery tokens** across 218 searches. [See the measurements](#benchmarks)
 
-![Version](https://img.shields.io/badge/version-0.5.0-18354a?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.6.1-18354a?style=flat-square)
+[![CI](https://github.com/aleeframen/skilltree/actions/workflows/test.yml/badge.svg)](https://github.com/aleeframen/skilltree/actions/workflows/test.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-187953?style=flat-square)](LICENSE)
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-187953?style=flat-square)
 ![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-187953?style=flat-square)
 [![Codex CLI discovery benchmark](https://img.shields.io/badge/Codex_CLI-benchmarked-187953?style=flat-square)](docs/evaluation.md)
@@ -19,9 +21,19 @@ In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
 
 </div>
 
+![SkillTree finding Docker Compose and Redis instructions across 3,727 local skills](docs/assets/demo.gif)
+
 ## Quick start
 
-With **Node.js 24 or newer**, try the two included examples. No package installation or API key is required.
+With **Node.js 24+ and Git**, open a trusted project and run the setup wizard from the tagged release.
+
+```sh
+npx --package=github:aleeframen/skilltree#v0.6.1 skilltree setup
+```
+
+Pick the folders you trust, choose Codex, Claude Code, both or neither, then confirm. The wizard keeps existing settings and stores a local copy of the router for installed adapters. Start a new agent session after setup. [Setup options](docs/guide.md#guided-setup) · [Release notes](CHANGELOG.md)
+
+**No skill library yet?** Try the two bundled examples without an API key.
 
 ```sh
 git clone https://github.com/aleeframen/skilltree.git
@@ -85,6 +97,10 @@ The host decides when to invoke the router automatically. Keep the checkout in p
 ## Benchmarks
 
 The original 3,727 skills came from [Agentic Awesome Skills](https://github.com/sickn33/agentic-awesome-skills). Thanks to **sickn33**, the collection's contributors and the original skill authors. [Collection details and credits](docs/evaluation.md#benchmark-collection)
+
+### Fresh CLI checks on the pre-release build
+
+On 24 new tasks, the first result matched an accepted skill **16 times** and the first three contained one **17 times**. Two of 12 unrelated prompts received suggestions. These are author-written regression checks on the same library. [See every case and the reproduction steps](docs/adoption.md).
 
 ### How well does routing work across libraries?
 

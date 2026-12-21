@@ -9,11 +9,14 @@ import { compact, tokenStudy, compareUsage, compareLogs } from './bench/tokens.m
 import { buildRouter } from './lib/rank.mjs';
 import { projectGroups } from './lib/project.mjs';
 import { adapters } from './lib/adapters.mjs';
+import { discover,wizard,runtime } from './lib/setup.mjs';
 import { provenance,duplicates,shortlist,compatibility,budgeted } from './lib/selection.mjs';
 
-const help = `SkillTree • Node 24+
+const help = `SkillTree - Node 24+
 node skilltree.mjs [--project DIR | --global] COMMAND [options]
   init [DIR ...]            index trusted skill roots or discover user roots
+  setup [DIR ...]           guided setup or --yes --client codex|claude|both|none
+  discover                  preview available user and project skill roots
   add DIR ...               register single skill folders or bulk sources
   scan | organize           refresh all configured roots
   scan DIR                  refresh one registered root
@@ -46,16 +49,19 @@ async function run() {
       ...Object.fromEntries(['bin','host','work','model','repeats','size','seed','out','renders','vocab'].map(k=>[k,{type:'string'}])),
       project:{type:'string'},group:{type:'string'},mode:{type:'string'},limit:{type:'string'},
       budget:{type:'string'},root:{type:'string'},'keep-duplicates':{type:'boolean'},
+      yes:{type:'boolean'},client:{type:'string'},version:{type:'boolean'},
       global:{type:'boolean'},fresh:{type:'boolean'},compact:{type:'boolean'},
       json:{type:'boolean'},cached:{type:'boolean'},strict:{type:'boolean'},help:{type:'boolean',short:'h'}
     }
   });
+  if(flags.version)return console.log('0.6.1');
   if (!cmd || cmd === 'help' || flags.help) return console.log(help);
   if(cmd==='report') return (await import('./bench/evaluate.mjs')).report(args[0],flags);
   if (cmd==='usage') return compareUsage(readFileSync(args[0],'utf8'));
   if (cmd==='compare') return compareLogs(args[0],...args.slice(1).map(p=>readFileSync(p,'utf8')));
   if ((flags.global && flags.project) || (flags.cached && flags.fresh)) throw Error('Conflicting options.');
   const project = realpathSync(flags.global ? homedir() : flags.project || '.');
+  if(cmd==='discover')return discover(project);
   const state = join(project,'.skilltree');
   const configFile = join(state,'config.json');
   const file = join(state,'index.sqlite');
@@ -63,11 +69,16 @@ async function run() {
   for (const p of [state,configFile,file]) {
     if (existsSync(p) && lstatSync(p).isSymbolicLink()) throw Error('Unexpected symlink: '+p);
   }
-  let config;
-  if (cmd === 'init') {
+  let config,setup;
+  if(cmd==='setup'){
+    setup=await wizard(project,args,flags,existsSync(configFile));
+    if(!setup)return {cancelled:true};
+    if(setup.client!=='none')adapters(project,setup.client,false,flags.global,true,true);
+  }
+  if (cmd === 'init'||(setup&&!existsSync(configFile))) {
     if (existsSync(configFile)) throw Error('Already initialized. Use add or scan.');
     const defaults = ['.agents','.claude'].flatMap(d => [homedir(),project].map(base=>join(base,d,'skills'))).filter(existsSync);
-    const roots = args.length ? args : defaults;
+    const roots = setup?setup.roots:args.length ? args : defaults;
     if (!roots.length) throw Error('Specify at least one skill folder.');
     config = {roots:[...new Set(roots.map(p=>realpathSync(p)))], categories:{}, overrides:{}, aliases:{}};
     mkdirSync(state,{recursive:true});
@@ -76,6 +87,7 @@ async function run() {
     if (!existsSync(configFile)) throw Error('Run init first in this project.');
     config = JSON.parse(readFileSync(configFile,'utf8'));
     if (!Array.isArray(config.roots) || !config.roots.length) throw Error('Set config.roots to a non-empty array.');
+    if(setup)config.roots=[...new Set([...config.roots,...setup.roots])];
     if (cmd === 'add') {
       if (!args.length) throw Error('Provide one or more skill directories.');
       config.roots = [...new Set([...config.roots,...args.map(p=>realpathSync(p))])];
@@ -87,6 +99,13 @@ async function run() {
   try {
     db.exec('PRAGMA busy_timeout=5000');
     const refresh = () => scan(db,roots,config);
+    if(setup){
+      const result=refresh();
+      if(setup.client!=='none')runtime(state);
+      save(configFile,config);
+      const installed=setup.client==='none'?[]:adapters(project,setup.client,false,flags.global,true);
+      return {indexed:result.total,warnings:result.warnings,adapters:installed};
+    }
     if (['init','add','scan','organize'].includes(cmd)) {
       if(cmd==='scan' && args.length>1)throw Error('Specify one configured root or omit it for a full scan');
       const summary = cmd==='scan' && args.length ? scan(db,roots,config,resolve(args[0])) : refresh();

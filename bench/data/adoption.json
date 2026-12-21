@@ -1,0 +1,321 @@
+{
+  "size": 3727,
+  "records": [
+    {
+      "query": "I need to move a legacy AngularJS app to modern Angular in stages",
+      "accepted": [
+        "angular-migration"
+      ],
+      "returned": 3,
+      "rank": 3,
+      "tokens": 80
+    },
+    {
+      "query": "Our PostgreSQL instance needs a schema for thousands of storefronts",
+      "accepted": [
+        "postgresql"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 86
+    },
+    {
+      "query": "Provision a private VPC with Terraform on AWS",
+      "accepted": [
+        "terraform-aws",
+        "terraform-skill"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 88
+    },
+    {
+      "query": "Harden a Kubernetes cluster before exposing it to customers",
+      "accepted": [
+        "kubernetes-hardening",
+        "kubernetes-ops"
+      ],
+      "returned": 3,
+      "rank": 0,
+      "tokens": 92
+    },
+    {
+      "query": "Wire Redis and a worker into my Docker Compose stack",
+      "accepted": [
+        "docker-compose",
+        "docker-expert"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 82
+    },
+    {
+      "query": "Let my Unity enemies navigate around obstacles with a baked mesh",
+      "accepted": [
+        "unity-navmesh"
+      ],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Ship my Godot game as a Windows executable",
+      "accepted": [
+        "godot-export"
+      ],
+      "returned": 3,
+      "rank": 0,
+      "tokens": 90
+    },
+    {
+      "query": "Prototype a signup flow with components in Figma",
+      "accepted": [
+        "figma",
+        "figma-designer"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 86
+    },
+    {
+      "query": "Build a reusable color and spacing system in Tailwind",
+      "accepted": [
+        "tailwind-design-system",
+        "tailwind-patterns"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 86
+    },
+    {
+      "query": "Turn these service interactions into a Mermaid sequence diagram",
+      "accepted": [
+        "mermaid-expert"
+      ],
+      "returned": 1,
+      "rank": 1,
+      "tokens": 32
+    },
+    {
+      "query": "Write a failing test before implementing the new endpoint",
+      "accepted": [
+        "test-driven-development"
+      ],
+      "returned": 3,
+      "rank": 0,
+      "tokens": 88
+    },
+    {
+      "query": "Modernize this screen to remove deprecated SwiftUI calls",
+      "accepted": [
+        "update-swiftui-apis",
+        "write-swift"
+      ],
+      "returned": 2,
+      "rank": 1,
+      "tokens": 67
+    },
+    {
+      "query": "Plan a five day trip to Kyoto with trains and hotels",
+      "accepted": [
+        "travel-planner"
+      ],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Prepare a podcast episode with alternating speakers",
+      "accepted": [
+        "podcast-generation",
+        "ai-podcast-voiceover"
+      ],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Condense this meeting transcript into decisions and owners",
+      "accepted": [
+        "meeting-notes",
+        "meeting-distiller-pro"
+      ],
+      "returned": 2,
+      "rank": 1,
+      "tokens": 59
+    },
+    {
+      "query": "Choose monthly pricing tiers for my subscription product",
+      "accepted": [
+        "pricing",
+        "pricing-strategy"
+      ],
+      "returned": 1,
+      "rank": 1,
+      "tokens": 26
+    },
+    {
+      "query": "Write conversion copy for our new homepage hero",
+      "accepted": [
+        "copywriting",
+        "copywriting-psychologist"
+      ],
+      "returned": 2,
+      "rank": 0,
+      "tokens": 65
+    },
+    {
+      "query": "Draft a cold email to a potential distribution partner",
+      "accepted": [
+        "cold-email"
+      ],
+      "returned": 1,
+      "rank": 1,
+      "tokens": 28
+    },
+    {
+      "query": "Model three years of cash flow for a seed stage startup",
+      "accepted": [
+        "startup-financial-modeling",
+        "startup-business-analyst-financial-projections"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 102
+    },
+    {
+      "query": "Create a marketing plan for the summer launch",
+      "accepted": [
+        "marketing-plan"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 92
+    },
+    {
+      "query": "Improve conversion during our product onboarding flow",
+      "accepted": [
+        "onboarding-cro",
+        "onboarding"
+      ],
+      "returned": 1,
+      "rank": 1,
+      "tokens": 28
+    },
+    {
+      "query": "Write a changelog entry for the latest bug fixes",
+      "accepted": [
+        "changelog-entry",
+        "changelog-updates"
+      ],
+      "returned": 2,
+      "rank": 1,
+      "tokens": 57
+    },
+    {
+      "query": "Apply our brand guidelines to the design of this handout",
+      "accepted": [
+        "brand-guidelines",
+        "brand-templates"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 88
+    },
+    {
+      "query": "Coordinate incident response during an ongoing service outage",
+      "accepted": [
+        "incident-response",
+        "incident-management",
+        "incident-responder"
+      ],
+      "returned": 3,
+      "rank": 1,
+      "tokens": 86
+    },
+    {
+      "query": "Thanks for the quick reply",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "What is seven times nine",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Please pause for a moment",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Which month follows February",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Can you repeat the last sentence",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "I meant the second one",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "No changes needed today",
+      "accepted": [],
+      "returned": 1,
+      "rank": 0,
+      "tokens": 30
+    },
+    {
+      "query": "How many letters are in banana",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Could you say that more slowly",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "Just checking whether you are there",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "What color is a ripe lemon",
+      "accepted": [],
+      "returned": 0,
+      "rank": 0,
+      "tokens": 1
+    },
+    {
+      "query": "That answers my question",
+      "accepted": [],
+      "returned": 3,
+      "rank": 0,
+      "tokens": 80
+    }
+  ]
+}

@@ -1,5 +1,18 @@
 # SkillTree guide
 
+## Guided setup
+
+Run `node skilltree.mjs discover` to preview project and user folders under .agents/skills, .claude/skills and .codex/skills. Discovery skips symlinked roots, hidden-only folders and folders containing only the router. Run `node skilltree.mjs setup` for guided setup. The wizard lists detected roots before indexing. Choose numbers such as `1,3`, type `all`, or enter a directory. Existing projects retain their sources. Supply explicit paths to add more.
+
+```sh
+node skilltree.mjs setup "/path/to/team" "/path/to/personal" --client both
+node skilltree.mjs setup "/path/to/reviewed-library" --yes --client codex
+```
+
+With `--yes`, a new index uses all detected roots unless you supply paths. The default adapter choice is none. Choose `--global` to set up your user profile. Only use folders you trust. For project setup the adapter runs from the project root. The wizard stores the runtime under .skilltree/runtime-0.6.1 when installing adapters. Keep that directory local. Use `node .skilltree/runtime-0.6.1/skilltree.mjs restore both` from that project to remove unchanged adapters. For global setup run the CLI with `--global restore both`.
+
+The wizard leaves native discovery enabled. The historical token reduction requires [isolated discovery](../bench/TOKENS.md). If an older adapter points to a different checkout, restore it from the original checkout before switching. Modified adapters are preserved.
+
 ## Multiple libraries
 
 On upgrade, run `node skilltree.mjs scan` once to populate the new metadata. The first uncached full refresh also does this automatically. No reinstallation is needed.
