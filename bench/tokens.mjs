@@ -60,7 +60,7 @@ export function tokenStudy(rows,config={},global=false,files=[]){
   const overhead=count(adapter)+mean(samples);
   const summary={method,mode,skills:rows.length,tests:samples.length,positiveTasks:tasks.length,
     adapterTokens:count(adapter),meanCommandAndResults:mean(samples),meanRoutingOverhead:overhead,
-    scope:'One routing call. Excludes shared prompt, specialist body, model response and protocol. No billed usage.'};
+    scope:'Historical v0.6.1 adapter, one routing call; new automatic guidance is not measured. Excludes shared prompt, specialist body, model response and protocol. No billed usage.'};
   if(files.length){
     if(files.length!==3)throw Error('Pass native, router-only and coexistence prompt exports in order.');
     const [base,only,both]=files.map(section);

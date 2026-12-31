@@ -4,7 +4,7 @@
 
 # SkillTree
 
-**Find the right local skill for a task in Codex or Claude Code.**
+**Find the right local skill for a task across coding-agent harnesses.**
 
 Search thousands of skills in plain language and open the original instructions.<br>
 In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
@@ -31,7 +31,7 @@ With **Node.js 24+ and Git**, open a trusted project and run the setup wizard fr
 npx --package=github:aleeframen/skilltree#v0.6.1 skilltree setup
 ```
 
-Pick the folders you trust, choose Codex, Claude Code, both or neither, then confirm. The wizard keeps existing settings and stores a local copy of the router for installed adapters. Start a new agent session after setup. [Setup options](docs/guide.md#guided-setup) · [Release notes](CHANGELOG.md)
+The tagged release supports Codex and Claude Code. This repository's next update extends the same setup to T3 Code and other Agent Skills hosts. Pick the folders you trust, choose adapters, and confirm. The wizard keeps existing settings and stores a local copy of the router. Start a new agent session after setup. [Setup options](docs/guide.md#guided-setup) · [Release notes](CHANGELOG.md)
 
 **No skill library yet?** Try the two bundled examples without an API key.
 
@@ -79,14 +79,32 @@ node skilltree.mjs --project "/path/to/app" init "/path/to/skills"
 node skilltree.mjs --project "/path/to/app" install both
 ```
 
-Open a fresh session in that project. Use `install codex` or `install claude` for one client.
+Or install directly into a T3 Code project's working directory, using this checkout's CLI on the machine that runs T3 Code:
 
-| Client | Example request |
+```sh
+node skilltree.mjs --project "/path/to/app" setup "/path/to/trusted-skills" --yes --client t3code
+```
+
+| Client | Installed support / example request |
 | --- | --- |
-| Codex CLI | `$skilltree-router review a database migration` |
+| Codex CLI / desktop | `$skilltree-router review a database migration` |
 | Claude Code | `/skilltree-router review a database migration` |
+| T3 Code | Select your Codex/Claude provider in a fresh session, then `$skilltree-router review a database migration`. |
+| OpenCode / common Agent Skills hosts | `install opencode` or `install agents` uses the shared .agents/skills directory. |
+| Gemini CLI | `install gemini` uses .agents/skills and GEMINI.md guidance. |
 
-The host decides when to invoke the router automatically. Keep the checkout in place while the adapters are installed. See [global setup](docs/guide.md#install-across-local-projects) for a shared user index.
+Once installed, concise managed project instructions request a local SkillTree lookup by default when a substantive task or new phase could benefit. A lookup can return no match; the agent reads only the relevant original skill. No perpetual background calls or model/API changes. The harness still controls permission, instruction loading and tool invocation; no promise that every turn runs the skill. See [provider setup and limits](docs/harnesses.md).
+
+Pause, stop, resume or check SkillTree in the same project:
+
+```sh
+node /path/to/skilltree/skilltree.mjs pause     # Automatic routing off; explicit manual lookup allowed
+node /path/to/skilltree/skilltree.mjs stop      # Automatic and explicit routed lookup off
+node /path/to/skilltree/skilltree.mjs resume    # Re-enable the project setting
+node /path/to/skilltree/skilltree.mjs status    # Inspect effective project and global state
+```
+
+In chat, say “SkillTree stop” or invoke the router skill with `stop` where the host supports it. In T3 Code/Codex, use `$skilltree-router stop`; in Claude Code, `/skilltree-router stop`. These are agent requests to run the local control, not arbitrary native slash-command extensions. Use the CLI for deterministic results. Add `--global` for user-wide state. [Global setup](docs/guide.md#install-across-local-projects).
 
 ## How it works
 
@@ -120,7 +138,7 @@ We counted the Codex CLI skill list and the text of actual SkillTree searches wi
 | Search command and output, mean of 218 searches | 112 |
 | **Isolated total** | **1,064** |
 
-That saves **8,966 discovery tokens per task** under a one-lookup comparison. The result requires [isolated discovery](bench/TOKENS.md). Simply installing the router beside a large collection can leave it out of the visible list.
+That saved **8,966 discovery tokens per task** in the historical one-lookup comparison; the new managed guidance and current model/harness versions have not been measured. The result requires [isolated discovery](bench/TOKENS.md). Simply installing the router beside a large collection can leave it out of the visible list.
 
 ![Discovery tokens by collection size for native Codex and isolated SkillTree](docs/assets/skilltree-scaling.svg)
 

@@ -56,8 +56,8 @@ test('both adapter commands route from a project with spaces and restore leaves 
   for (const {file} of plans) {
     assert.ok(file.startsWith(project));
     const text=readFileSync(file,'utf8');
-    const path=text.match(/node "([^"]+)" search --json --compact -- QUERY/)[1];
-    const trial=spawnSync(process.execPath,[path,'search','--json','--compact','--','brainstorming'],{cwd:project,encoding:'utf8'});
+    const path=text.match(/node "([^"]+)" route --json --compact -- QUERY/)[1];
+    const trial=spawnSync(process.execPath,[path,'route','--json','--compact','--','brainstorming'],{cwd:project,encoding:'utf8'});
     assert.equal(trial.status,0,trial.stderr);
     assert.equal(JSON.parse(trial.stdout)[0].path,source);
   }

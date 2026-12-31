@@ -1,5 +1,13 @@
 # Release notes
 
+## Unreleased
+
+- Portable T3 Code, OpenCode, Gemini CLI and shared Agent Skills project adapters alongside Codex and Claude Code.
+- Lightweight, default-enabled local routing for applicable tasks using managed project guidance. No hooks, model replacement or forced background invocations.
+- Persistent project and global pause/stop/resume/status controls; automatic route and explicit manual mode honor the effective state. Existing search remains a diagnostic command.
+- Content-addressed installed runtimes and guarded, reversible instruction blocks; no overwrite of edited adapters or guidance.
+- Cross-scope, offline package and provider-discovery regression checks. Historical discovery-token results are not claims about this updated setup.
+
 ## 0.6.1
 
 Use v0.6.1 for guided setup. The earlier v0.6.0 tag points to the 0.5.0 code.

@@ -49,8 +49,8 @@ test('guided setup creates stable adapters and supports reruns and restore',t=>{
   assert.equal(JSON.parse(result.stdout).indexed,1);
   const file=join(cwd,'.agents','skills','skilltree-router','SKILL.md');
   const bin=readFileSync(file,'utf8').match(/node "([^"]+)"/)[1];
-  assert.ok(bin.startsWith('.skilltree/'));
-  assert.equal(JSON.parse(run(['search','--compact','sql-review'],'',bin).stdout)[0].name,'sql-review');
+  assert.ok(bin.startsWith(join(cwd,'.skilltree')));
+  assert.equal(JSON.parse(run(['route','--compact','sql-review'],'',bin).stdout)[0].name,'sql-review');
   assert.ok(cli('setup','--yes','--client','both').adapters.every(x=>!x.changed));
   cli('restore','both');
   assert.ok(!existsSync(file));
