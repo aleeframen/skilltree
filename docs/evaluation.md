@@ -95,3 +95,7 @@ The pilot scores exact answers to six fictional policy questions and four ordina
 The HTML report includes totals, success rates, tokens per success, p50/p95 and paired differences. The 95% intervals use 4,000 seeded bootstrap samples clustered on task. A negative difference favors the compared arm for time and tokens. Check the success-rate difference separately. A lower token count from failed or skipped work is not evidence of greater efficiency.
 
 Ten tasks are a smoke test. Before claiming model-wide savings, repeat with independent representative tasks, executable correctness tests and matched models. Report failed runs, activation rates, task success, cached and uncached tokens separately. Do not present this single-turn pilot as a multi-turn coding benchmark.
+
+## Model-aware outcome evaluation
+
+For newer model/harness comparisons beyond the historical discovery metrics, use the separate [model-aware benchmark](model-aware.md). It measures paired task outcomes, total reported usage, elapsed time, skill-selection evidence and optional dated-rate cost estimates without changing the saved discovery studies. Dry-run plans and Codex local discovery preflight are offline; live model usage is separately opt-in.
