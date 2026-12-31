@@ -5,7 +5,8 @@ import {buildRouter} from '../lib/rank.mjs';
 import {panel,unrelated} from './panel.mjs';
 import {extras} from './extras.mjs';
 
-export const compact = matches => JSON.stringify(matches.map(({name,path})=>({name,path})));
+import {compact} from '../lib/selection.mjs';
+export {compact};
 
 export function compareLogs(host,native,routed) {
   if(!['codex','claude'].includes(host))throw Error('Expected codex or claude');
