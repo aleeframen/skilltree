@@ -22,7 +22,7 @@ try{
   for(const host of ['.agents','.claude']){
     const adapter=readFileSync(join(app,host,'skills','skilltree-router','SKILL.md'),'utf8');
     const bin=adapter.match(/node "([^"]+)"/)[1];
-    const output=execFileSync(process.execPath,[bin,'search','--json','--compact','--','review a database migration'],{cwd:app,encoding:'utf8'});
+    const output=execFileSync(process.execPath,[bin,'route','--json','--compact','--','review a database migration'],{cwd:app,encoding:'utf8'});
     assert.equal(JSON.parse(output)[0].name,'migration-review');
   }
   console.log(pkg.filename,pkg.size,'bytes. Both adapters work after npm cache removal.');

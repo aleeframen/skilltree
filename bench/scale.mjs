@@ -4,7 +4,7 @@ import {mkdirSync,writeFileSync,realpathSync,existsSync,readdirSync} from 'node:
 import {join,resolve} from 'node:path';
 import {homedir} from 'node:os';
 import {trials,controls} from './cases.mjs';
-import {adapters,template} from '../lib/adapters.mjs';
+import {template} from '../lib/adapters.mjs';
 import {buildRouter} from '../lib/rank.mjs';
 import {compact} from './tokens.mjs';
 
@@ -70,7 +70,11 @@ export async function render(rows,{bin,work,seed=117,parallel=3,count}){
       }
       writeFileSync(join(home,'config.toml'),lines.join('\n'));
       const adapter=['both','routed'].includes(condition);
-      if(adapter)adapters(project,'codex');
+      if(adapter){
+        const folder=join(project,'.agents','skills','skilltree-router');
+        mkdirSync(folder,{recursive:true});
+        writeFileSync(join(folder,'SKILL.md'),template('codex'),{flag:'wx'});
+      }
       const opts={cwd:project,env:{...process.env,CODEX_HOME:home},windowsHide:true,timeout:360000,maxBuffer:8388608};
       if(id===0)out.client=(await exec(bin,['--version'],opts)).stdout.trim();
       const {stdout}=await exec(bin,['debug','prompt-input','Pick a skill for Roblox data storage.'],opts);

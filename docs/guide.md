@@ -2,16 +2,16 @@
 
 ## Guided setup
 
-Run `node skilltree.mjs discover` to preview project and user folders under .agents/skills, .claude/skills and .codex/skills. Discovery skips symlinked roots, hidden-only folders and folders containing only the router. Run `node skilltree.mjs setup` for guided setup. The wizard lists detected roots before indexing. Choose numbers such as `1,3`, type `all`, or enter a directory. Existing projects retain their sources. Supply explicit paths to add more.
+Run `node skilltree.mjs discover` to preview project and user folders under .agents/skills, .claude/skills, .codex/skills, .gemini/skills and .opencode/skills. Discovery skips symlinked roots, hidden-only folders and folders containing only the router. Run `node skilltree.mjs setup` for guided setup. The wizard lists detected roots before indexing. Choose numbers such as `1,3`, type `all`, or enter a directory. Existing projects retain their sources. Supply explicit paths to add more.
 
 ```sh
 node skilltree.mjs setup "/path/to/team" "/path/to/personal" --client both
 node skilltree.mjs setup "/path/to/reviewed-library" --yes --client codex
 ```
 
-With `--yes`, a new index uses all detected roots unless you supply paths. The default adapter choice is none. Choose `--global` to set up your user profile. Only use folders you trust. For project setup the adapter runs from the project root. The wizard stores the runtime under .skilltree/runtime-0.6.1 when installing adapters. Keep that directory local. Use `node .skilltree/runtime-0.6.1/skilltree.mjs restore both` from that project to remove unchanged adapters. For global setup run the CLI with `--global restore both`.
+With `--yes`, a new index uses all detected roots unless you supply paths. The default adapter choice is none. Choose `--global` to set up your user profile. Only use folders you trust. Project adapters use a content-addressed local runtime under .skilltree/runtime-<digest>, so a new release can coexist with the previous runtime without overwriting it. Keep the directory local, and rerun setup after moving the project. The wizard can install `t3code`, `agents`, `opencode` or `gemini` in addition to the previous clients. Use `node /path/to/skilltree/skilltree.mjs restore both` from that project to remove unchanged adapters. For global setup run the CLI with `--global restore both`.
 
-The wizard leaves native discovery enabled. The historical token reduction requires [isolated discovery](../bench/TOKENS.md). If an older adapter points to a different checkout, restore it from the original checkout before switching. Modified adapters are preserved.
+The wizard leaves native discovery enabled. The historical token reduction requires [isolated discovery](../bench/TOKENS.md). An unchanged managed v0.6.1 adapter can be upgraded by rerunning setup. If an older unmanaged adapter points to a different checkout, restore it from that checkout first. Modified adapters and instruction blocks are preserved.
 
 ## Multiple libraries
 
@@ -85,21 +85,21 @@ node skilltree.mjs --project "/path/to/app" doctor
 | Codex CLI | .agents/skills/skilltree-router/SKILL.md | `$skilltree-router choose a skill for this React bug` |
 | Claude Code | .claude/skills/skilltree-router/SKILL.md | `/skilltree-router choose a skill for this React bug` |
 
-You can install either client alone with `install codex` or `install claude`. The adapter asks the model to summarize the task, invoke local search from the project root, inspect the result and read the chosen skill. It requires access to Node, the router checkout, and the selected source. The adapter only runs when invoked. The host controls implicit invocation. The adapter cannot reproduce another host's tools, hooks or permissions.
+You can install either client alone with `install codex` or `install claude`. The adapter asks the model to summarize the task, invoke bounded local routing from the project's working directory, inspect the result and read only the chosen skill. A small managed AGENTS.md or CLAUDE.md block requests routing by default on relevant substantive tasks. The host controls invocation and permissions. The adapter requires Node, the managed runtime and selected source. See [harnesses and controls](harnesses.md).
 
-**Keep the checkout in place.** Generated files reference the absolute local script path. Exclude both generated skilltree-router directories from Git in the target project. State is stored under a self-ignored .skilltree directory, including local paths and descriptions. Do not commit the database, configs or generated adapters. Only use trusted projects and skill sources. Search reads metadata and does not execute skill scripts. A selected skill can still propose unsafe actions, so review it before use.
+**Keep the managed runtime in place.** Generated files reference a local absolute runtime path. Do not commit generated skilltree-router directories, or the machine-specific managed guidance blocks, to the target project. Existing instructions outside the managed block are untouched. State is stored under a self-ignored .skilltree directory, including local paths and descriptions. Do not commit the database, configs or generated adapters. Only use trusted projects and skill sources. Search reads metadata and does not execute skill scripts. A selected skill can still propose unsafe actions, so review it before use.
 
 ```sh
 node skilltree.mjs --project "/path/to/app" restore both
 ```
 
-Restore removes only adapters that still match the template. Run it before moving or updating the checkout. Modified files are preserved and require manual review. To reset the index, remove only the project's generated .skilltree directory after backing up your preferences. No global settings are changed.
+Restore removes only adapters that still match the template and unchanged SkillTree-managed guidance blocks. Other text remains byte-for-byte intact, and an empty instruction file may remain. Modified files or blocks require manual review; run restore before moving the project or when replacing unmanaged adapters. To reset the index, remove only the project's generated .skilltree directory after backing up your preferences. No global settings are changed.
 
 **Context use.** Existing native skills remain visible to their hosts. For a router-only experiment, use an isolated profile with a separate collection outside both native discovery paths and only the adapter installed. Indexing an existing global collection alone does not reduce its native context overhead.
 
 ## Install across local projects
 
-Run these commands once from the checkout. The global profile uses the user's home directory for its separate .skilltree index and both native skill directories. Use only one installation scope per project to avoid duplicate adapters. Global searches use the current working directory for technology detection.
+Run these commands once from the checkout. The global profile uses the user's home directory for its separate .skilltree index and both native skill directories. Use only one installation scope per project to avoid duplicate adapter mentions. The agent's `route` command prefers a project index when present and otherwise falls back to the global index. Global search and routing use project technology detection; project and global control settings both apply.
 
 ```sh
 node skilltree.mjs --global init
@@ -108,7 +108,7 @@ node skilltree.mjs --global doctor
 node skilltree.mjs --global search --compact "roblox datastore"
 ```
 
-Remove the adapters with `node skilltree.mjs --global restore both`. This leaves the index intact. Rerunning project install updates an unmodified v0.1 adapter in place. Modified adapters are protected.
+Remove the adapters with `node skilltree.mjs --global restore both`. This leaves the index intact. Rerunning install updates a recognized unchanged adapter. Modified adapters are protected. Global guidance uses the default Codex and Claude config directories; custom config roots may need manual host setup.
 
 ## Customize classification
 

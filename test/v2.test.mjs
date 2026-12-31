@@ -35,7 +35,7 @@ test('global profiles work across projects and honor changed policy in a warm ca
   const files=run('install','both');
   for(const {file} of files){
     assert.ok(file.startsWith(home));
-    assert.match(readFileSync(file,'utf8'),/--global search --json --compact/);
+    assert.match(readFileSync(file,'utf8'),/route --json --compact/);
   }
   assert.ok(!existsSync(join(project,'.skilltree')));
   for (const mode of ['adaptive','vector']) assert.equal(run('search','--compact','--mode',mode,'juliet')[0].name,'juliet');
