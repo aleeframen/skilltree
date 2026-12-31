@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, existsSync, mkdirSync, writeFileSync, rmSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const entry = fileURLToPath(new URL('../skilltree.mjs',import.meta.url));
 function setup(t) {
@@ -87,7 +87,7 @@ test('--version matches package.json and Node < 24 guard runs before node:sqlite
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   const shim=join(dir,'old-node.mjs');
   writeFileSync(shim,"Object.defineProperty(process.versions,'node',{value:'22.14.0'});\nObject.defineProperty(process,'version',{value:'v22.14.0'});\n");
-  const old=spawnSync(process.execPath,['--import',shim,entry,'--version'],{encoding:'utf8'});
+  const old=spawnSync(process.execPath,['--import',pathToFileURL(shim).href,entry,'--version'],{encoding:'utf8'});
   assert.equal(old.status,1);
   assert.match(old.stderr,/Node\.js 24\+.*v22\.14\.0/);
 });
