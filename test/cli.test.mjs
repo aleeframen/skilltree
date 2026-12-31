@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {mkdtempSync, readFileSync, existsSync, mkdirSync, writeFileSync, rmSync, realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const entry = fileURLToPath(new URL('../skilltree.mjs',import.meta.url));
 function setup(t) {
@@ -75,4 +75,19 @@ test('preflight protects edited adapters from overwrite or deletion',t=>{
     assert.equal(readFileSync(claude.file,'utf8'),'custom');
     assert.ok(existsSync(codex.file));
   }
+});
+test('--version matches package.json and Node < 24 guard runs before node:sqlite',t=>{
+  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+  const ver=spawnSync(process.execPath,[entry,'--version'],{encoding:'utf8'});
+  assert.equal(ver.status,0,ver.stderr);
+  assert.equal(ver.stdout.trim(),pkg.version);
+  const src=readFileSync(entry,'utf8');
+  assert.equal(/^\s*import\b.*['"]node:sqlite['"]/m.test(src),false);
+  const dir=mkdtempSync(join(tmpdir(),'skilltree-node-check-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const shim=join(dir,'old-node.mjs');
+  writeFileSync(shim,"Object.defineProperty(process.versions,'node',{value:'22.14.0'});\nObject.defineProperty(process,'version',{value:'v22.14.0'});\n");
+  const old=spawnSync(process.execPath,['--import',pathToFileURL(shim).href,entry,'--version'],{encoding:'utf8'});
+  assert.equal(old.status,1);
+  assert.match(old.stderr,/Node\.js 24\+.*v22\.14\.0/);
 });

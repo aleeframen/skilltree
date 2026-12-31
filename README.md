@@ -10,7 +10,7 @@ Search thousands of skills in plain language and open the original instructions.
 In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
 **89.4% fewer discovery tokens** across 218 searches. [See the measurements](#benchmarks)
 
-![Version](https://img.shields.io/badge/version-0.6.1-18354a?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.7.0-18354a?style=flat-square)
 [![CI](https://github.com/aleeframen/skilltree/actions/workflows/test.yml/badge.svg)](https://github.com/aleeframen/skilltree/actions/workflows/test.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-187953?style=flat-square)](LICENSE)
 ![Node.js](https://img.shields.io/badge/Node.js-24%2B-187953?style=flat-square)
@@ -28,10 +28,10 @@ In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
 With **Node.js 24+ and Git**, open a trusted project and run the setup wizard from the tagged release.
 
 ```sh
-npx --package=github:aleeframen/skilltree#v0.6.1 skilltree setup
+npx --package=github:aleeframen/skilltree#v0.7.0 skilltree setup
 ```
 
-The tagged release supports Codex and Claude Code. This repository's next update extends the same setup to T3 Code and other Agent Skills hosts. Pick the folders you trust, choose adapters, and confirm. The wizard keeps existing settings and stores a local copy of the router. Start a new agent session after setup. [Setup options](docs/guide.md#guided-setup) · [Release notes](CHANGELOG.md)
+Supports Codex, Claude Code, T3 Code, OpenCode, Gemini CLI, and shared Agent Skills hosts. Pick the folders you trust, choose adapters, and confirm. The wizard keeps existing settings and stores a local copy of the router. Start a new agent session after setup. [Setup options](docs/guide.md#guided-setup) · [Release notes](CHANGELOG.md)
 
 **No skill library yet?** Try the two bundled examples without an API key.
 
@@ -79,10 +79,10 @@ node skilltree.mjs --project "/path/to/app" init "/path/to/skills"
 node skilltree.mjs --project "/path/to/app" install both
 ```
 
-Or install directly into a T3 Code project's working directory, using this checkout's CLI on the machine that runs T3 Code:
+Or install directly into a T3 Code project's working directory on the machine that runs T3 Code:
 
 ```sh
-node skilltree.mjs --project "/path/to/app" setup "/path/to/trusted-skills" --yes --client t3code
+npx --package=github:aleeframen/skilltree#v0.7.0 skilltree --project "/path/to/app" setup "/path/to/trusted-skills" --yes --client t3code
 ```
 
 | Client | Installed support / example request |

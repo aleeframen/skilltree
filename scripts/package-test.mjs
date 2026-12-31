@@ -13,7 +13,7 @@ const npm=(args,cwd)=>execFileSync(windows?process.execPath:'npm',[
 ],{cwd,encoding:'utf8',timeout:90000});
 try{
   const [pkg]=JSON.parse(npm(['pack','--json','--pack-destination',dir],process.cwd()));
-  assert.ok(pkg.files.every(f=>!/(sqlite|tiktoken|^test\/|^bench\/data\/|\.env|\.skilltree)/.test(f.path)));
+  assert.ok(pkg.files.every(f=>!/(sqlite|tiktoken|^test\/|^bench\/|\.env|\.skilltree)/.test(f.path)));
   mkdirSync(app);
   const archive=join(dir,pkg.filename);
   const result=npm(['exec','--yes','--package='+archive,'--','skilltree','setup',resolve('examples'),'--yes','--client','both'],app);
@@ -25,5 +25,8 @@ try{
     const output=execFileSync(process.execPath,[bin,'route','--json','--compact','--','review a database migration'],{cwd:app,encoding:'utf8'});
     assert.equal(JSON.parse(output)[0].name,'migration-review');
   }
+  const adapter=readFileSync(join(app,'.agents','skills','skilltree-router','SKILL.md'),'utf8');
+  const bin=adapter.match(/node "([^"]+)"/)[1];
+  assert.throws(()=>execFileSync(process.execPath,[bin,'benchmark'],{cwd:app,encoding:'utf8',stdio:'pipe'}),e=>/full SkillTree checkout/.test(e.stderr));
   console.log(pkg.filename,pkg.size,'bytes. Both adapters work after npm cache removal.');
 }finally{rmSync(dir,{recursive:true,force:true});}

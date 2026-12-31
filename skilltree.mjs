@@ -3,15 +3,27 @@ import { parseArgs } from 'node:util';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, realpathSync, lstatSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { homedir } from 'node:os';
-import { DatabaseSync } from 'node:sqlite';
+if (Number(process.versions.node.split('.')[0]) < 24) {
+  console.error(`SkillTree requires Node.js 24+ (found ${process.version}) for built-in node:sqlite.`);
+  process.exit(1);
+}
 import { scan, list, fastScan, eligible } from './lib/catalog.mjs';
-import { compact, tokenStudy, compareUsage, compareLogs } from './bench/tokens.mjs';
 import { buildRouter } from './lib/rank.mjs';
 import { projectGroups } from './lib/project.mjs';
 import { adapters } from './lib/adapters.mjs';
 import { discover,wizard,runtime,runtimeEntry } from './lib/setup.mjs';
-import { provenance,duplicates,shortlist,compatibility,budgeted } from './lib/selection.mjs';
+import { compact,provenance,duplicates,shortlist,compatibility,budgeted } from './lib/selection.mjs';
 import { localScope,routingStatus,changeRouting,stateFile } from './lib/control.mjs';
+
+async function loadBench(name) {
+  const path = `./bench/${name}.mjs`;
+  try { return await import(path); }
+  catch (error) {
+    if (error.code === 'ERR_MODULE_NOT_FOUND' && !existsSync(new URL(path, import.meta.url)))
+      throw Error('Benchmark commands require a full SkillTree checkout (bench/ is not included in the runtime package).');
+    throw error;
+  }
+}
 
 const help = `SkillTree - Node 24+
 node skilltree.mjs [--project DIR | --global] COMMAND [options]
@@ -57,11 +69,14 @@ async function run() {
       json:{type:'boolean'},cached:{type:'boolean'},strict:{type:'boolean'},help:{type:'boolean',short:'h'}
     }
   });
-  if(flags.version)return console.log('0.6.1');
+  if(flags.version){
+    const {version}=JSON.parse(readFileSync(new URL('./package.json',import.meta.url),'utf8'));
+    return console.log(version);
+  }
   if (!cmd || cmd === 'help' || flags.help) return console.log(help);
-  if(cmd==='report') return (await import('./bench/evaluate.mjs')).report(args[0],flags);
-  if (cmd==='usage') return compareUsage(readFileSync(args[0],'utf8'));
-  if (cmd==='compare') return compareLogs(args[0],...args.slice(1).map(p=>readFileSync(p,'utf8')));
+  if(cmd==='report') return (await loadBench('evaluate')).report(args[0],flags);
+  if (cmd==='usage') return (await loadBench('tokens')).compareUsage(readFileSync(args[0],'utf8'));
+  if (cmd==='compare') return (await loadBench('tokens')).compareLogs(args[0],...args.slice(1).map(p=>readFileSync(p,'utf8')));
   if ((flags.global && flags.project) || (flags.cached && flags.fresh)) throw Error('Conflicting options.');
   const home=realpathSync(homedir());
   let project=realpathSync(flags.global ? home : flags.project || '.');
@@ -126,6 +141,7 @@ async function run() {
     return adapters(project,args[0],{global:flags.global,entry,skillOnly:flags['skill-only']});
   }
   const roots = config.roots.map(p=>resolve(project,p));
+  const { DatabaseSync } = await import('node:sqlite');
   const db = new DatabaseSync(file);
   try {
     db.exec('PRAGMA busy_timeout=5000');
@@ -154,7 +170,7 @@ async function run() {
     const rows = all.filter(r=>(!flags.group||r.groups.includes(flags.group))&&(!root||r.root===root));
     const context = projectGroups(routeContext || (flags.global ? process.cwd() : project));
     switch(cmd) {
-      case 'evaluate': return (await import('./bench/evaluate.mjs')).evaluate(rows,flags);
+      case 'evaluate': return (await loadBench('evaluate')).evaluate(rows,flags);
       case 'profile': {
         if (args.length!==1 || !all.length || flags.group || root) throw Error('Specify a new directory and a full index.');
         const dir=resolve(args[0]);
@@ -172,8 +188,8 @@ async function run() {
       case 'review': return rows.filter(r=>r.groups.includes('Uncategorized') || !r.description);
       case 'duplicates': return duplicates(rows);
       case 'check': return compatibility(rows.filter(r=>args.includes(r.name)&&eligible(r.path)),args);
-      case 'benchmark': return (await import('./bench/run.mjs')).benchmark(rows);
-      case 'tokens': return tokenStudy(rows,config,flags.global,args);
+      case 'benchmark': return (await loadBench('run')).benchmark(rows);
+      case 'tokens': return (await loadBench('tokens')).tokenStudy(rows,config,flags.global,args);
       case 'route':
       case 'search':
       case 'explain': {
@@ -187,7 +203,7 @@ async function run() {
         const budget=flags.budget??(cmd==='route'?(config.budget??2048):cmd==='search'?config.budget:undefined);
         if(budget!==undefined){
           const vocab=flags.vocab??config.vocab;
-          const count=vocab?(await import('./bench/o200k.mjs')).tokenizer(flags.vocab?resolve(vocab):resolve(project,vocab)).count:undefined;
+          const count=vocab?(await import('./lib/o200k.mjs')).tokenizer(flags.vocab?resolve(vocab):resolve(project,vocab)).count:undefined;
           console.log(budgeted(matches,Number(budget),count,flags.compact));
           return;
         }
