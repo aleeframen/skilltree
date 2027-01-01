@@ -25,10 +25,10 @@ In a v0.4.0 Codex CLI benchmark with 3,727 skills, isolated SkillTree used<br>
 
 ## Quick start
 
-With **Node.js 24+ and Git**, open a trusted project and run the setup wizard from the tagged release.
+With **Node.js 24+**, open a trusted project and run the setup wizard from npm.
 
 ```sh
-npx --package=github:aleeframen/skilltree#v0.7.0 skilltree setup
+npx -p skilltree-local-router skilltree setup
 ```
 
 Supports Codex, Claude Code, T3 Code, OpenCode, Gemini CLI, and shared Agent Skills hosts. Pick the folders you trust, choose adapters, and confirm. The wizard keeps existing settings and stores a local copy of the router. Start a new agent session after setup. [Setup options](docs/guide.md#guided-setup) · [Release notes](CHANGELOG.md)
@@ -82,7 +82,7 @@ node skilltree.mjs --project "/path/to/app" install both
 Or install directly into a T3 Code project's working directory on the machine that runs T3 Code:
 
 ```sh
-npx --package=github:aleeframen/skilltree#v0.7.0 skilltree --project "/path/to/app" setup "/path/to/trusted-skills" --yes --client t3code
+npx -p skilltree-local-router skilltree --project "/path/to/app" setup "/path/to/trusted-skills" --yes --client t3code
 ```
 
 | Client | Installed support / example request |
